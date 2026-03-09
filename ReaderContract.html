@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Reader Contract – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./IntelligenceasaProduct.html" rel="next">
+<link href="./Preface.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./ReaderContract.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-this-book-delivers" id="toc-what-this-book-delivers" class="nav-link active" data-scroll-target="#what-this-book-delivers"><span class="header-section-number">4.1</span> What This Book Delivers</a>
+  <ul class="collapse">
+  <li><a href="#primary-deliverable-architecture-intelligence-spec-v0.1" id="toc-primary-deliverable-architecture-intelligence-spec-v0.1" class="nav-link" data-scroll-target="#primary-deliverable-architecture-intelligence-spec-v0.1"><span class="header-section-number">4.1.1</span> Primary Deliverable: Architecture Intelligence Spec v0.1</a></li>
+  <li><a href="#core-components-of-the-specification" id="toc-core-components-of-the-specification" class="nav-link" data-scroll-target="#core-components-of-the-specification"><span class="header-section-number">4.1.2</span> Core Components of the Specification</a></li>
+  <li><a href="#implementation-guidance" id="toc-implementation-guidance" class="nav-link" data-scroll-target="#implementation-guidance"><span class="header-section-number">4.1.3</span> Implementation Guidance</a></li>
+  </ul></li>
+  <li><a href="#what-this-book-does-not-attempt-to-cover" id="toc-what-this-book-does-not-attempt-to-cover" class="nav-link" data-scroll-target="#what-this-book-does-not-attempt-to-cover"><span class="header-section-number">4.2</span> What This Book Does Not Attempt to Cover</a>
+  <ul class="collapse">
+  <li><a href="#domain-specific-architecture-solutions" id="toc-domain-specific-architecture-solutions" class="nav-link" data-scroll-target="#domain-specific-architecture-solutions"><span class="header-section-number">4.2.1</span> Domain-Specific Architecture Solutions</a></li>
+  <li><a href="#machine-learning-algorithm-details" id="toc-machine-learning-algorithm-details" class="nav-link" data-scroll-target="#machine-learning-algorithm-details"><span class="header-section-number">4.2.2</span> Machine Learning Algorithm Details</a></li>
+  <li><a href="#tool-specific-implementation-guidance" id="toc-tool-specific-implementation-guidance" class="nav-link" data-scroll-target="#tool-specific-implementation-guidance"><span class="header-section-number">4.2.3</span> Tool-Specific Implementation Guidance</a></li>
+  <li><a href="#complete-system-replacement" id="toc-complete-system-replacement" class="nav-link" data-scroll-target="#complete-system-replacement"><span class="header-section-number">4.2.4</span> Complete System Replacement</a></li>
+  </ul></li>
+  <li><a href="#scope-of-the-reader" id="toc-scope-of-the-reader" class="nav-link" data-scroll-target="#scope-of-the-reader"><span class="header-section-number">4.3</span> Scope of the Reader</a>
+  <ul class="collapse">
+  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites"><span class="header-section-number">4.3.1</span> Prerequisites</a></li>
+  <li><a href="#target-audience" id="toc-target-audience" class="nav-link" data-scroll-target="#target-audience"><span class="header-section-number">4.3.2</span> Target Audience</a></li>
+  <li><a href="#expected-background" id="toc-expected-background" class="nav-link" data-scroll-target="#expected-background"><span class="header-section-number">4.3.3</span> Expected Background</a></li>
+  </ul></li>
+  <li><a href="#context-within-the-series" id="toc-context-within-the-series" class="nav-link" data-scroll-target="#context-within-the-series"><span class="header-section-number">4.4</span> Context Within the Series</a></li>
+  <li><a href="#what-readers-can-expect" id="toc-what-readers-can-expect" class="nav-link" data-scroll-target="#what-readers-can-expect"><span class="header-section-number">4.5</span> What Readers Can Expect</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Preface.html">Foundations</a></li><li class="breadcrumb-item"><a href="./ReaderContract.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This volume defines the principles, structures, and operational mechanisms required to construct an <strong>Architecture Intelligence Engine</strong>.</p>
+<p>The purpose of this contract is to clarify what this book <strong>delivers</strong> and what it <strong>deliberately does not attempt to cover</strong>.</p>
+<p>A clear boundary is necessary because architecture intelligence sits at the intersection of multiple domains: software architecture, knowledge representation, information retrieval, machine learning, and system governance. Attempting to address all possible applications would dilute the core objective of the series.</p>
+<p>This volume therefore focuses strictly on the <strong>architecture of the intelligence system itself</strong>.</p>
+<section id="what-this-book-delivers" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="what-this-book-delivers"><span class="header-section-number">4.1</span> What This Book Delivers</h2>
+<section id="primary-deliverable-architecture-intelligence-spec-v0.1" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="primary-deliverable-architecture-intelligence-spec-v0.1"><span class="header-section-number">4.1.1</span> Primary Deliverable: Architecture Intelligence Spec v0.1</h3>
+<p>The primary deliverable of this volume is the <strong>Architecture Intelligence Spec v0.1</strong>.</p>
+<p>This specification defines the reference architecture for systems capable of transforming architectural knowledge into an operational design engine. The specification describes the internal modules, pipelines, interfaces, and governance mechanisms required to operate such a system.</p>
+<p>The Architecture Intelligence Spec is intended to serve as:</p>
+<ul>
+<li><strong>A reference implementation guide</strong> for organizations building architecture intelligence systems</li>
+<li><strong>A research framework</strong> for academics studying computational design automation</li>
+<li><strong>A standard specification</strong> that enables interoperability between different architecture intelligence implementations</li>
+<li><strong>A foundation for extension</strong> upon which domain-specific adaptations can be built</li>
+</ul>
+<p>The specification is intentionally prescriptive about the <strong>structure and interfaces</strong> of the system while remaining agnostic about specific <strong>implementation technologies</strong>. This approach ensures that the spec remains relevant as technologies evolve.</p>
+</section>
+<section id="core-components-of-the-specification" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="core-components-of-the-specification"><span class="header-section-number">4.1.2</span> Core Components of the Specification</h3>
+<p>The Architecture Intelligence Spec includes several key components:</p>
+<section id="agent-architecture" class="level4" data-number="4.1.2.1">
+<h4 data-number="4.1.2.1" class="anchored" data-anchor-id="agent-architecture"><span class="header-section-number">4.1.2.1</span> 1. Agent Architecture</h4>
+<p>The intelligence engine is not a monolithic model but a coordinated set of subsystems responsible for distinct roles such as intent interpretation, retrieval, composition, evaluation, and generation. Each subsystem operates as a specialized agent with clearly defined responsibilities and interfaces.</p>
+<p>The agent architecture defines:</p>
+<ul>
+<li>The functional boundaries between subsystems</li>
+<li>The communication protocols and data exchange formats</li>
+<li>The separation of concerns across the pipeline</li>
+<li>The extensibility points for future enhancements</li>
+</ul>
+</section>
+<section id="end-to-end-pipeline" class="level4" data-number="4.1.2.2">
+<h4 data-number="4.1.2.2" class="anchored" data-anchor-id="end-to-end-pipeline"><span class="header-section-number">4.1.2.2</span> 2. End-to-End Pipeline</h4>
+<p>The specification defines the complete <strong>end-to-end pipeline</strong> used to transform an initial design idea into a structured architectural output. This pipeline formalizes the stages of:</p>
+<ul>
+<li>Intent ingestion and interpretation</li>
+<li>Architectural retrieval from knowledge repositories</li>
+<li>Structural composition of candidate architectures</li>
+<li>Evaluation through quality gates and feasibility checks</li>
+<li>Blueprint generation and artifact production</li>
+<li>Iterative refinement and human review</li>
+</ul>
+<p>Each stage is specified with its inputs, outputs, transformation rules, and error handling mechanisms.</p>
+</section>
+<section id="interface-contracts" class="level4" data-number="4.1.2.3">
+<h4 data-number="4.1.2.3" class="anchored" data-anchor-id="interface-contracts"><span class="header-section-number">4.1.2.3</span> 3. Interface Contracts</h4>
+<p>The specification defines the <strong>interface contracts</strong> between the modules of the system. These contracts describe the schemas and protocols used to exchange information between components such as retrieval engines, composition engines, evaluation modules, and blueprint generators.</p>
+<p>Explicit interface definitions ensure that the architecture intelligence engine remains:</p>
+<ul>
+<li><strong>Modular</strong> — components can be developed, tested, and replaced independently</li>
+<li><strong>Extensible</strong> — new capabilities can be added without disrupting existing functionality</li>
+<li><strong>Interoperable</strong> — different implementations can exchange architectural artifacts</li>
+</ul>
+</section>
+<section id="governance-and-safety-mechanisms" class="level4" data-number="4.1.2.4">
+<h4 data-number="4.1.2.4" class="anchored" data-anchor-id="governance-and-safety-mechanisms"><span class="header-section-number">4.1.2.4</span> 4. Governance and Safety Mechanisms</h4>
+<p>Because architecture generation involves uncertainty and may influence real system decisions, the system must explicitly represent evidence, confidence levels, and decision traces. The specification therefore defines rules for:</p>
+<ul>
+<li>Evidence tracking — linking architectural decisions to their knowledge sources</li>
+<li>Confidence annotation — quantifying the reliability of design choices</li>
+<li>Audit logging — recording the complete reasoning process</li>
+<li>Policy constraints — enforcing organizational and regulatory requirements</li>
+<li>Safety enforcement — preventing hallucination and architectural invalidity</li>
+</ul>
+<p>These mechanisms ensure that generated architectures remain traceable, accountable, and safe.</p>
+</section>
+<section id="evaluation-framework-integration" class="level4" data-number="4.1.2.5">
+<h4 data-number="4.1.2.5" class="anchored" data-anchor-id="evaluation-framework-integration"><span class="header-section-number">4.1.2.5</span> 5. Evaluation Framework Integration</h4>
+<p>The specification defines how the architecture intelligence system integrates with the <strong>Architecture Quality Levels (AQL)</strong> framework introduced in Volume 6. This includes:</p>
+<ul>
+<li>How AQL metrics are computed during evaluation</li>
+<li>How quality gates are enforced across the pipeline</li>
+<li>How evaluation results drive iteration and refinement</li>
+<li>How evaluation profiles can be customized for different contexts</li>
+</ul>
+</section>
+</section>
+<section id="implementation-guidance" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="implementation-guidance"><span class="header-section-number">4.1.3</span> Implementation Guidance</h3>
+<p>While the specification does not prescribe implementation details, it provides sufficient guidance to support practical implementation, including:</p>
+<ul>
+<li>Data schemas for core artifacts (intent objects, candidate sets, blueprints, evaluation reports)</li>
+<li>Algorithm descriptions for key operations (retrieval ranking, conflict resolution, metric computation)</li>
+<li>Operational procedures for governance mechanisms (evidence validation, policy enforcement, audit logging)</li>
+<li>Example scenarios demonstrating end-to-end operation</li>
+</ul>
+<p>The intention is not to provide a single implementation but to define a <strong>stable architectural specification</strong> that can guide multiple implementations and research directions.</p>
+</section>
+</section>
+<section id="what-this-book-does-not-attempt-to-cover" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="what-this-book-does-not-attempt-to-cover"><span class="header-section-number">4.2</span> What This Book Does Not Attempt to Cover</h2>
+<section id="domain-specific-architecture-solutions" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="domain-specific-architecture-solutions"><span class="header-section-number">4.2.1</span> Domain-Specific Architecture Solutions</h3>
+<p>This volume does not attempt to provide industry-specific architecture solutions.</p>
+<p>Architectural intelligence can be applied to a wide range of domains, including web platforms, distributed data systems, machine learning infrastructure, embedded systems, and enterprise applications. Each of these domains involves its own design constraints, regulatory considerations, and operational practices.</p>
+<p>Providing detailed design guidance for each domain would require separate works.</p>
+<p>For this reason, this volume does not present domain-specific architecture catalogs, industry blueprints, or sector-focused design patterns.</p>
+<p>Such materials belong to a different category of publications referred to in this series as <strong>Domain Books</strong>.</p>
+<p>Domain books would apply the blueprint framework and architecture intelligence system to specific fields such as:</p>
+<ul>
+<li>Data engineering systems and analytics platforms</li>
+<li>AI infrastructure and machine learning operations</li>
+<li>Enterprise workflow and business process systems</li>
+<li>Cloud-native services and microservices architectures</li>
+<li>Intelligent agent systems and autonomous platforms</li>
+<li>Embedded systems and IoT architectures</li>
+<li>Financial services and fintech platforms</li>
+<li>Healthcare systems and regulatory-compliant applications</li>
+</ul>
+<p>The purpose of the present volume is not to produce those domain solutions.</p>
+<p>Instead, its purpose is to define the <strong>general intelligence infrastructure</strong> capable of generating, evaluating, and composing architectures across many domains.</p>
+<p>Once this infrastructure exists, domain-specific libraries and knowledge bases can be layered on top of it.</p>
+</section>
+<section id="machine-learning-algorithm-details" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="machine-learning-algorithm-details"><span class="header-section-number">4.2.2</span> Machine Learning Algorithm Details</h3>
+<p>This volume does not provide detailed descriptions of machine learning algorithms that might be used within the architecture intelligence system.</p>
+<p>While the specification acknowledges that retrieval ranking, semantic matching, and pattern selection may leverage machine learning techniques, it does not prescribe specific algorithms, model architectures, or training procedures.</p>
+<p>These implementation choices are left to specific implementations and may evolve rapidly as research advances. The specification instead focuses on:</p>
+<ul>
+<li>The <strong>inputs and outputs</strong> that ML components must produce</li>
+<li>The <strong>performance characteristics</strong> they must achieve</li>
+<li>The <strong>traceability requirements</strong> they must satisfy</li>
+<li>The <strong>safety constraints</strong> they must respect</li>
+</ul>
+</section>
+<section id="tool-specific-implementation-guidance" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="tool-specific-implementation-guidance"><span class="header-section-number">4.2.3</span> Tool-Specific Implementation Guidance</h3>
+<p>The specification does not prescribe implementation using specific programming languages, frameworks, databases, or infrastructure technologies.</p>
+<p>Implementations may use Python, Rust, Go, or any other suitable language. They may deploy as cloud services, on-premises systems, or edge computing platforms. They may use relational databases, graph databases, vector databases, or custom storage solutions.</p>
+<p>The specification remains technology-agnostic to ensure broad applicability and longevity.</p>
+</section>
+<section id="complete-system-replacement" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="complete-system-replacement"><span class="header-section-number">4.2.4</span> Complete System Replacement</h3>
+<p>This volume does not argue that architecture intelligence systems should completely replace human architects.</p>
+<p>The specification explicitly defines architecture intelligence as a <strong>design partner</strong> rather than an autonomous authority. The system is intended to augment human architectural reasoning, not eliminate it.</p>
+<p>Critical aspects of architecture design—including domain expertise, creative judgment, organizational strategy, and ethical considerations—remain within human responsibility.</p>
+</section>
+</section>
+<section id="scope-of-the-reader" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="scope-of-the-reader"><span class="header-section-number">4.3</span> Scope of the Reader</h2>
+<section id="prerequisites" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="prerequisites"><span class="header-section-number">4.3.1</span> Prerequisites</h3>
+<p>This volume assumes that the reader is already familiar with the foundational concepts introduced in earlier volumes of the Blueprint Architecture Series, including:</p>
+<ul>
+<li><strong>The System Ontology</strong> (Volume 1) — the vocabulary for describing systems</li>
+<li><strong>The Blueprint representation model</strong> (Volume 2) — the structured schema for architectures</li>
+<li><strong>The Architecture Pattern catalog</strong> (Volume 3) — reusable structural solutions</li>
+<li><strong>The System Composition rules</strong> (Volume 4) — mechanisms for combining architectural elements</li>
+<li><strong>The Architecture Evaluation framework</strong> (Volume 6) — the AQL quality measurement system</li>
+<li><strong>The Architecture Dataset structure</strong> (Volume 7) — organizing architectural knowledge at scale</li>
+</ul>
+<p>Readers encountering these concepts for the first time may still benefit from the conceptual discussions presented here, but the specification itself relies on those prior definitions.</p>
+</section>
+<section id="target-audience" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="target-audience"><span class="header-section-number">4.3.2</span> Target Audience</h3>
+<p>This volume is written for several distinct audiences:</p>
+<p><strong>Software Architects</strong> seeking to understand how architecture can be transformed into a computable medium and how intelligence systems can support architectural practice.</p>
+<p><strong>System Designers</strong> and engineers responsible for building architecture intelligence systems who need a clear specification of system architecture, interfaces, and operational requirements.</p>
+<p><strong>Researchers</strong> in fields such as software engineering, knowledge representation, information retrieval, and AI who are interested in the computational aspects of architectural design.</p>
+<p><strong>Engineering Leaders</strong> evaluating architecture intelligence for their organizations who need to understand the capabilities, limitations, and governance requirements of such systems.</p>
+<p><strong>Academic Instructors</strong> looking for a comprehensive framework for teaching computational approaches to software architecture.</p>
+</section>
+<section id="expected-background" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="expected-background"><span class="header-section-number">4.3.3</span> Expected Background</h3>
+<p>Readers should have:</p>
+<ul>
+<li>Practical experience with software architecture and system design</li>
+<li>Familiarity with basic concepts from software engineering, including modularity, interfaces, and design patterns</li>
+<li>Understanding of fundamental concepts from knowledge representation, databases, and information retrieval</li>
+<li>Basic familiarity with machine learning concepts (though detailed algorithmic knowledge is not required)</li>
+<li>Experience reading technical specifications and system architecture documents</li>
+</ul>
+</section>
+</section>
+<section id="context-within-the-series" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="context-within-the-series"><span class="header-section-number">4.4</span> Context Within the Series</h2>
+<p>Within the context of the Blueprint Architecture Series, this volume represents the transition from <strong>architecture as structured knowledge</strong> to <strong>architecture as an operational intelligence system</strong>.</p>
+<p>The series progression can be summarized as:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 30%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Volume</th>
+<th>Focus</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Volume 1</td>
+<td>Language</td>
+<td>System Ontology</td>
+</tr>
+<tr class="even">
+<td>Volume 2</td>
+<td>Structure</td>
+<td>Blueprint DSL</td>
+</tr>
+<tr class="odd">
+<td>Volume 3-4</td>
+<td>Assets</td>
+<td>Patterns &amp; Composition Rules</td>
+</tr>
+<tr class="even">
+<td>Volume 6</td>
+<td>Rules</td>
+<td>AQL Evaluation Framework</td>
+</tr>
+<tr class="odd">
+<td>Volume 7</td>
+<td>Data</td>
+<td>Architecture Datasets</td>
+</tr>
+<tr class="even">
+<td><strong>Volume 8</strong> (this volume)</td>
+<td><strong>Intelligence</strong></td>
+<td><strong>Architecture Intelligence Engine</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This volume completes the series by integrating all previous layers into a working system capable of transforming architectural knowledge into operational design assistance.</p>
+</section>
+<section id="what-readers-can-expect" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="what-readers-can-expect"><span class="header-section-number">4.5</span> What Readers Can Expect</h2>
+<p>Readers of this volume can expect to gain:</p>
+<ul>
+<li>A clear understanding of what architecture intelligence means and how it differs from automated documentation or diagram generation</li>
+<li>A comprehensive specification of the architecture intelligence system, including its subsystems, interfaces, and operational mechanisms</li>
+<li>Practical guidance on implementing architecture intelligence systems, including data schemas, pipeline definitions, and governance requirements</li>
+<li>Insight into the challenges of architectural automation, including uncertainty management, safety enforcement, and auditability</li>
+<li>A foundation for extending the framework to domain-specific applications and future research directions</li>
+</ul>
+<p>The following chapters describe the architecture, pipelines, and governance mechanisms that make such a system possible, culminating in the complete <strong>Architecture Intelligence Spec v0.1</strong>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Preface.html" class="pagination-link" aria-label="Preface — Why Intelligence Comes Last">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./IntelligenceasaProduct.html" class="pagination-link" aria-label="Intelligence as a Product">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

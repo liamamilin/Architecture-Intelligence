@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Intent Ontology and Slot Filling – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter5.html" rel="next">
+<link href="./chapter3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter4.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-challenge-of-natural-language-intent" id="toc-the-challenge-of-natural-language-intent" class="nav-link active" data-scroll-target="#the-challenge-of-natural-language-intent"><span class="header-section-number">10.1</span> The Challenge of Natural Language Intent</a>
+  <ul class="collapse">
+  <li><a href="#ambiguity" id="toc-ambiguity" class="nav-link" data-scroll-target="#ambiguity"><span class="header-section-number">10.1.1</span> Ambiguity</a></li>
+  <li><a href="#incompleteness" id="toc-incompleteness" class="nav-link" data-scroll-target="#incompleteness"><span class="header-section-number">10.1.2</span> Incompleteness</a></li>
+  <li><a href="#implicit-assumptions" id="toc-implicit-assumptions" class="nav-link" data-scroll-target="#implicit-assumptions"><span class="header-section-number">10.1.3</span> Implicit Assumptions</a></li>
+  <li><a href="#domain-specific-knowledge" id="toc-domain-specific-knowledge" class="nav-link" data-scroll-target="#domain-specific-knowledge"><span class="header-section-number">10.1.4</span> Domain-Specific Knowledge</a></li>
+  </ul></li>
+  <li><a href="#intent-ontology-design" id="toc-intent-ontology-design" class="nav-link" data-scroll-target="#intent-ontology-design"><span class="header-section-number">10.2</span> Intent Ontology Design</a>
+  <ul class="collapse">
+  <li><a href="#design-principles" id="toc-design-principles" class="nav-link" data-scroll-target="#design-principles"><span class="header-section-number">10.2.1</span> Design Principles</a></li>
+  </ul></li>
+  <li><a href="#intent-fields" id="toc-intent-fields" class="nav-link" data-scroll-target="#intent-fields"><span class="header-section-number">10.3</span> Intent Fields</a>
+  <ul class="collapse">
+  <li><a href="#core-fields" id="toc-core-fields" class="nav-link" data-scroll-target="#core-fields"><span class="header-section-number">10.3.1</span> Core Fields</a></li>
+  <li><a href="#priority-model" id="toc-priority-model" class="nav-link" data-scroll-target="#priority-model"><span class="header-section-number">10.3.2</span> Priority Model</a></li>
+  </ul></li>
+  <li><a href="#ambiguity-handling" id="toc-ambiguity-handling" class="nav-link" data-scroll-target="#ambiguity-handling"><span class="header-section-number">10.4</span> Ambiguity Handling</a>
+  <ul class="collapse">
+  <li><a href="#unknown-slots" id="toc-unknown-slots" class="nav-link" data-scroll-target="#unknown-slots"><span class="header-section-number">10.4.1</span> Unknown Slots</a></li>
+  <li><a href="#clarification-questions" id="toc-clarification-questions" class="nav-link" data-scroll-target="#clarification-questions"><span class="header-section-number">10.4.2</span> Clarification Questions</a></li>
+  <li><a href="#assumptions-ledger" id="toc-assumptions-ledger" class="nav-link" data-scroll-target="#assumptions-ledger"><span class="header-section-number">10.4.3</span> Assumptions Ledger</a></li>
+  </ul></li>
+  <li><a href="#mapping-intent-to-the-blueprint-kernel" id="toc-mapping-intent-to-the-blueprint-kernel" class="nav-link" data-scroll-target="#mapping-intent-to-the-blueprint-kernel"><span class="header-section-number">10.5</span> Mapping Intent to the Blueprint Kernel</a>
+  <ul class="collapse">
+  <li><a href="#mapping-process" id="toc-mapping-process" class="nav-link" data-scroll-target="#mapping-process"><span class="header-section-number">10.5.1</span> Mapping Process</a></li>
+  <li><a href="#blueprint-seed" id="toc-blueprint-seed" class="nav-link" data-scroll-target="#blueprint-seed"><span class="header-section-number">10.5.2</span> Blueprint Seed</a></li>
+  <li><a href="#iterative-refinement" id="toc-iterative-refinement" class="nav-link" data-scroll-target="#iterative-refinement"><span class="header-section-number">10.5.3</span> Iterative Refinement</a></li>
+  </ul></li>
+  <li><a href="#intent-state-management" id="toc-intent-state-management" class="nav-link" data-scroll-target="#intent-state-management"><span class="header-section-number">10.6</span> Intent State Management</a>
+  <ul class="collapse">
+  <li><a href="#state-transitions" id="toc-state-transitions" class="nav-link" data-scroll-target="#state-transitions"><span class="header-section-number">10.6.1</span> State Transitions</a></li>
+  <li><a href="#intent-versioning" id="toc-intent-versioning" class="nav-link" data-scroll-target="#intent-versioning"><span class="header-section-number">10.6.2</span> Intent Versioning</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">10.7</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter4.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The architecture intelligence pipeline begins with <strong>intent modeling</strong>.</p>
+<p>Intent represents the design objective expressed by a user. In most practical scenarios, intent is initially provided in natural language and may contain incomplete, ambiguous, or partially contradictory information.</p>
+<p>For the architecture intelligence engine to operate reliably, this input must be transformed into a <strong>structured representation</strong> that can be processed by downstream stages such as retrieval, composition, and evaluation.</p>
+<p>This structured representation is defined through an <strong>intent ontology</strong>.</p>
+<p>The intent ontology provides a set of fields that describe the design objective in a consistent and machine-interpretable form. Slot filling refers to the process of mapping user input into these structured fields and identifying missing or uncertain information.</p>
+<p>The resulting intent object becomes the <strong>seed structure</strong> from which a blueprint can be derived.</p>
+<section id="the-challenge-of-natural-language-intent" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="the-challenge-of-natural-language-intent"><span class="header-section-number">10.1</span> The Challenge of Natural Language Intent</h2>
+<p>Natural language is the primary medium through which humans express design intent, but it presents several challenges for automated processing:</p>
+<section id="ambiguity" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="ambiguity"><span class="header-section-number">10.1.1</span> Ambiguity</h3>
+<p>Natural language is inherently ambiguous. The same phrase can have multiple interpretations depending on context. For example:</p>
+<ul>
+<li>“High performance” could mean low latency, high throughput, or both</li>
+<li>“Scalable” could refer to user scale, data scale, or operational scale</li>
+<li>“Secure” could mean encrypted data, authenticated access, or both</li>
+</ul>
+</section>
+<section id="incompleteness" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="incompleteness"><span class="header-section-number">10.1.2</span> Incompleteness</h3>
+<p>Design descriptions rarely contain complete information. Critical parameters are often omitted:</p>
+<ul>
+<li>Scale requirements may be unspecified</li>
+<li>Latency targets may be undefined</li>
+<li>Deployment environments may be assumed rather than stated</li>
+<li>Operational constraints may be implicit</li>
+</ul>
+</section>
+<section id="implicit-assumptions" class="level3" data-number="10.1.3">
+<h3 data-number="10.1.3" class="anchored" data-anchor-id="implicit-assumptions"><span class="header-section-number">10.1.3</span> Implicit Assumptions</h3>
+<p>Human reasoning relies heavily on implicit assumptions that are not explicitly stated:</p>
+<ul>
+<li>Assumptions about user behavior</li>
+<li>Assumptions about infrastructure availability</li>
+<li>Assumptions about operational priorities</li>
+<li>Assumptions about technical constraints</li>
+</ul>
+</section>
+<section id="domain-specific-knowledge" class="level3" data-number="10.1.4">
+<h3 data-number="10.1.4" class="anchored" data-anchor-id="domain-specific-knowledge"><span class="header-section-number">10.1.4</span> Domain-Specific Knowledge</h3>
+<p>Understanding design intent often requires domain-specific knowledge:</p>
+<ul>
+<li>Industry-specific terminology</li>
+<li>Technology-specific capabilities</li>
+<li>Organization-specific practices</li>
+<li>Regulatory-specific requirements</li>
+</ul>
+</section>
+</section>
+<section id="intent-ontology-design" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="intent-ontology-design"><span class="header-section-number">10.2</span> Intent Ontology Design</h2>
+<p>To address these challenges, the intent ontology provides a structured framework for capturing design requirements.</p>
+<section id="design-principles" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="design-principles"><span class="header-section-number">10.2.1</span> Design Principles</h3>
+<p>The intent ontology follows several design principles:</p>
+<p><strong>Explicitness over implicitness</strong></p>
+<ul>
+<li>All assumptions must be explicitly represented</li>
+<li>Missing information must be explicitly marked as unknown</li>
+<li>Confidence levels must be assigned to uncertain information</li>
+</ul>
+<p><strong>Structured capture</strong></p>
+<ul>
+<li>Information is organized into logical categories</li>
+<li>Fields have defined types and constraints</li>
+<li>Relationships between fields are explicitly represented</li>
+</ul>
+<p><strong>Progressive refinement</strong></p>
+<ul>
+<li>Initial intent objects may be incomplete</li>
+<li>Intent evolves through clarification and iteration</li>
+<li>Unknown slots can be filled progressively</li>
+</ul>
+<p><strong>Traceability</strong></p>
+<ul>
+<li>The origin of each intent field is recorded</li>
+<li>Clarification questions and answers are tracked</li>
+<li>Assumptions are documented with confidence scores</li>
+</ul>
+</section>
+</section>
+<section id="intent-fields" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="intent-fields"><span class="header-section-number">10.3</span> Intent Fields</h2>
+<p>The intent ontology defines the minimum information required to initiate architecture generation.</p>
+<section id="core-fields" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="core-fields"><span class="header-section-number">10.3.1</span> Core Fields</h3>
+<p>Several core fields are typically present in the intent representation.</p>
+<section id="problem-field" class="level4" data-number="10.3.1.1">
+<h4 data-number="10.3.1.1" class="anchored" data-anchor-id="problem-field"><span class="header-section-number">10.3.1.1</span> Problem Field</h4>
+<p>The <strong>problem</strong> field describes the primary purpose of the system.</p>
+<p>It defines the transformation the system is expected to perform, such as:</p>
+<ul>
+<li>Processing data</li>
+<li>Enabling communication</li>
+<li>Coordinating workflows</li>
+<li>Supporting user interactions</li>
+<li>Managing resources</li>
+</ul>
+<p>The problem field typically includes:</p>
+<ul>
+<li><strong>Description</strong> — a natural language summary of the system’s purpose</li>
+<li><strong>Domain</strong> — the application context (e.g., data processing, web services, agent systems)</li>
+<li><strong>Primary capabilities</strong> — the main functions the system must provide</li>
+</ul>
+</section>
+<section id="users-field" class="level4" data-number="10.3.1.2">
+<h4 data-number="10.3.1.2" class="anchored" data-anchor-id="users-field"><span class="header-section-number">10.3.1.2</span> Users Field</h4>
+<p>The <strong>users</strong> field identifies the actors who will interact with the system.</p>
+<p>This may include:</p>
+<ul>
+<li><strong>End users</strong> — people who use the system directly</li>
+<li><strong>Administrators</strong> — people who manage and configure the system</li>
+<li><strong>External services</strong> — automated systems that interact with the system</li>
+<li><strong>Automated agents</strong> — software components that interact with the system</li>
+</ul>
+<p>Each actor is typically described with:</p>
+<ul>
+<li><strong>Name</strong> — identifier for the actor</li>
+<li><strong>Role</strong> — the actor’s function within the system</li>
+<li><strong>Interaction type</strong> — how the actor interacts (API, UI, events, etc.)</li>
+</ul>
+<p>Understanding the user roles helps determine:</p>
+<ul>
+<li>Required interfaces and communication patterns</li>
+<li>Access control and authorization requirements</li>
+<li>User experience considerations</li>
+<li>Integration points with external systems</li>
+</ul>
+</section>
+<section id="constraints-field" class="level4" data-number="10.3.1.3">
+<h4 data-number="10.3.1.3" class="anchored" data-anchor-id="constraints-field"><span class="header-section-number">10.3.1.3</span> Constraints Field</h4>
+<p>The <strong>constraints</strong> field captures operational limitations or requirements that influence architectural design.</p>
+<p>Constraints are typically organized into categories:</p>
+<p><strong>Scale constraints</strong></p>
+<ul>
+<li>Expected number of users</li>
+<li>Request rate or throughput requirements</li>
+<li>Data volume or storage requirements</li>
+<li>Geographic distribution needs</li>
+</ul>
+<p><strong>Performance constraints</strong></p>
+<ul>
+<li>Latency targets (e.g., response time requirements)</li>
+<li>Throughput targets (e.g., requests per second)</li>
+<li>Availability targets (e.g., uptime percentage)</li>
+<li>Resource utilization limits</li>
+</ul>
+<p><strong>Infrastructure constraints</strong></p>
+<ul>
+<li>Deployment environment (cloud, on-premises, hybrid)</li>
+<li>Cloud provider preferences</li>
+<li>Regional or geographic constraints</li>
+<li>Infrastructure technology preferences</li>
+</ul>
+<p><strong>Security constraints</strong></p>
+<ul>
+<li>Data sensitivity levels</li>
+<li>Compliance requirements (e.g., GDPR, HIPAA)</li>
+<li>Security boundary requirements</li>
+<li>Encryption and authentication requirements</li>
+</ul>
+</section>
+<section id="preferences-field" class="level4" data-number="10.3.1.4">
+<h4 data-number="10.3.1.4" class="anchored" data-anchor-id="preferences-field"><span class="header-section-number">10.3.1.4</span> Preferences Field</h4>
+<p>The <strong>preferences</strong> field describes optional architectural tendencies or technology choices that the user may favor.</p>
+<p>These may include:</p>
+<ul>
+<li><strong>Architecture style preferences</strong> (e.g., microservices, event-driven, serverless)</li>
+<li><strong>Technology preferences</strong> (e.g., programming languages, frameworks, databases)</li>
+<li><strong>Operational preferences</strong> (e.g., deployment model, monitoring approach)</li>
+<li><strong>Organizational preferences</strong> (e.g., vendor relationships, technology standards)</li>
+</ul>
+<p>Preferences guide pattern selection and technology choices but can be overridden if they conflict with mandatory constraints.</p>
+</section>
+<section id="non-goals-field" class="level4" data-number="10.3.1.5">
+<h4 data-number="10.3.1.5" class="anchored" data-anchor-id="non-goals-field"><span class="header-section-number">10.3.1.5</span> Non-Goals Field</h4>
+<p>In addition to specifying requirements, it is often equally important to specify <strong>what the system should not attempt to do</strong>.</p>
+<p>These exclusions are captured through the concept of <strong>non-goals</strong>.</p>
+<p>Non-goals define capabilities, design patterns, or operational behaviors that should be explicitly avoided, such as:</p>
+<ul>
+<li>Real-time processing capabilities</li>
+<li>Machine learning functionality</li>
+<li>External API exposure</li>
+<li>Mobile platform support</li>
+<li>Certain architectural patterns</li>
+</ul>
+<p>Explicitly defining non-goals reduces ambiguity and prevents the architecture intelligence engine from introducing unnecessary complexity or speculative components.</p>
+</section>
+</section>
+<section id="priority-model" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="priority-model"><span class="header-section-number">10.3.2</span> Priority Model</h3>
+<p>Not all intent requirements have equal importance.</p>
+<p>Architecture generation must therefore distinguish between <strong>mandatory requirements</strong> and <strong>desirable but optional features</strong>.</p>
+<section id="must-have-requirements" class="level4" data-number="10.3.2.1">
+<h4 data-number="10.3.2.1" class="anchored" data-anchor-id="must-have-requirements"><span class="header-section-number">10.3.2.1</span> Must-Have Requirements</h4>
+<p>Mandatory requirements represent constraints that must be satisfied for the system to be considered valid.</p>
+<p>Examples include:</p>
+<ul>
+<li>Real-time processing requirements for a trading system</li>
+<li>Strict data privacy requirements for a healthcare system</li>
+<li>High availability requirements for a critical service</li>
+<li>Compliance requirements for regulated industries</li>
+</ul>
+<p>Mandatory constraints are enforced strictly during composition and evaluation.</p>
+</section>
+<section id="nice-to-have-preferences" class="level4" data-number="10.3.2.2">
+<h4 data-number="10.3.2.2" class="anchored" data-anchor-id="nice-to-have-preferences"><span class="header-section-number">10.3.2.2</span> Nice-to-Have Preferences</h4>
+<p>Optional preferences represent design tendencies that can be adjusted if necessary.</p>
+<p>Examples include:</p>
+<ul>
+<li>Preference for a specific database technology</li>
+<li>Preference for a particular architectural style</li>
+<li>Preference for specific deployment models</li>
+<li>Preference for certain monitoring approaches</li>
+</ul>
+<p>Optional preferences can be overridden if they conflict with mandatory constraints or if technical considerations make them infeasible.</p>
+<p>By separating requirements into <strong>must-have</strong> and <strong>nice-to-have</strong> categories, the architecture intelligence engine gains the ability to:</p>
+<ul>
+<li>Resolve conflicts during composition by prioritizing mandatory requirements</li>
+<li>Make trade-offs when constraints conflict</li>
+<li>Focus attention on critical requirements</li>
+<li>Provide flexibility in implementation approaches</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="ambiguity-handling" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="ambiguity-handling"><span class="header-section-number">10.4</span> Ambiguity Handling</h2>
+<p>Intent descriptions rarely contain complete information.</p>
+<p>Users may omit details about scale, latency requirements, deployment environments, or operational constraints. Attempting to fill these gaps automatically without acknowledging uncertainty can lead to incorrect architectural decisions.</p>
+<p>The intent modeling process therefore treats missing information as <strong>explicit unknown slots</strong>.</p>
+<section id="unknown-slots" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="unknown-slots"><span class="header-section-number">10.4.1</span> Unknown Slots</h3>
+<p>Unknown slots represent fields that cannot yet be determined from the available input.</p>
+<p>Each unknown slot includes:</p>
+<ul>
+<li><strong>Field identifier</strong> — which intent field is unknown</li>
+<li><strong>Reason</strong> — why the information is missing (not provided, ambiguous, requires clarification)</li>
+<li><strong>Impact assessment</strong> — how the missing information affects architectural decisions</li>
+<li><strong>Default assumption</strong> — if any, what assumption is being made</li>
+</ul>
+<p>Unknown slots serve several purposes:</p>
+<ul>
+<li><strong>Transparency</strong> — makes clear what information is missing</li>
+<li><strong>Prioritization</strong> — helps identify which clarifications are most critical</li>
+<li><strong>Iteration guidance</strong> — guides the iteration process toward filling important gaps</li>
+<li><strong>Risk management</strong> — allows the system to proceed cautiously when necessary</li>
+</ul>
+</section>
+<section id="clarification-questions" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="clarification-questions"><span class="header-section-number">10.4.2</span> Clarification Questions</h3>
+<p>When critical slots are missing, the system may generate <strong>clarification questions</strong>.</p>
+<p>These questions are designed to obtain the minimum additional information required to produce a viable architecture.</p>
+<p>Effective clarification questions:</p>
+<ul>
+<li><strong>Target specific gaps</strong> — focus on missing information that materially affects architecture</li>
+<li><strong>Provide context</strong> — explain why the information is needed</li>
+<li><strong>Offer options</strong> — provide suggested answers or ranges where appropriate</li>
+<li><strong>Allow delegation</strong> — permit users to accept default assumptions where acceptable</li>
+</ul>
+<p>Example clarification questions:</p>
+<ul>
+<li>“What is the expected request rate for this system? (e.g., 100 req/s, 10,000 req/s, 1M req/s)”</li>
+<li>“What latency target does the system need to meet? (e.g., &lt;100ms, &lt;10ms, &lt;1s)”</li>
+<li>“Does this system need to handle real-time data processing?”</li>
+<li>“What is the expected data volume? (e.g., GB/day, TB/day, PB/day)”</li>
+</ul>
+</section>
+<section id="assumptions-ledger" class="level3" data-number="10.4.3">
+<h3 data-number="10.4.3" class="anchored" data-anchor-id="assumptions-ledger"><span class="header-section-number">10.4.3</span> Assumptions Ledger</h3>
+<p>If clarification is not possible or practical, the system may proceed by recording explicit assumptions and lowering the confidence level associated with the affected decisions.</p>
+<p>The <strong>assumptions ledger</strong> documents:</p>
+<ul>
+<li><strong>Assumption description</strong> — what is being assumed</li>
+<li><strong>Confidence level</strong> — how confident the system is in this assumption</li>
+<li><strong>Context</strong> — under what conditions the assumption is being made</li>
+<li><strong>Affected decisions</strong> — which architectural elements depend on this assumption</li>
+<li><strong>Validation plan</strong> — how the assumption can be validated later</li>
+</ul>
+<p>This mechanism ensures that uncertainty remains <strong>visible and revisable</strong>.</p>
+</section>
+</section>
+<section id="mapping-intent-to-the-blueprint-kernel" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="mapping-intent-to-the-blueprint-kernel"><span class="header-section-number">10.5</span> Mapping Intent to the Blueprint Kernel</h2>
+<p>Once the intent object has been structured, the system performs an initial mapping from intent fields to the <strong>Blueprint Kernel</strong>.</p>
+<p>The blueprint kernel defines the minimal structural representation of a system, consisting of elements such as goals, capabilities, components, interfaces, data structures, and workflows.</p>
+<section id="mapping-process" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="mapping-process"><span class="header-section-number">10.5.1</span> Mapping Process</h3>
+<p>Intent fields provide the initial signals used to populate this structure.</p>
+<p><strong>Problem → Goals and Capabilities</strong></p>
+<ul>
+<li>The problem description suggests the primary system goal</li>
+<li>Capabilities listed in the problem field map to capability definitions in the kernel</li>
+</ul>
+<p><strong>Users → Actors and Interfaces</strong></p>
+<ul>
+<li>User roles imply actor definitions</li>
+<li>Interaction types suggest interface requirements</li>
+</ul>
+<p><strong>Constraints → Component Selection and Workflow Design</strong></p>
+<ul>
+<li>Scale constraints influence component selection (e.g., distributed components for high scale)</li>
+<li>Performance constraints influence workflow design (e.g., caching for low latency)</li>
+<li>Security constraints influence component selection (e.g., encryption components)</li>
+</ul>
+<p><strong>Preferences → Pattern Selection</strong></p>
+<ul>
+<li>Architecture style preferences guide pattern selection</li>
+<li>Technology preferences influence component technology choices</li>
+</ul>
+</section>
+<section id="blueprint-seed" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="blueprint-seed"><span class="header-section-number">10.5.2</span> Blueprint Seed</h3>
+<p>This initial mapping does not yet produce a complete blueprint. Instead, it produces a <strong>blueprint seed</strong> that guides retrieval and composition stages in the subsequent pipeline.</p>
+<p>The blueprint seed includes:</p>
+<ul>
+<li><strong>Initial goal definition</strong> — derived from the problem field</li>
+<li><strong>Initial capability set</strong> — derived from capabilities in the problem description</li>
+<li><strong>Placeholder components</strong> — suggested by user roles and interaction types</li>
+<li><strong>Constraint annotations</strong> — carried forward from the constraints field</li>
+<li><strong>Preference indicators</strong> — carried forward from the preferences field</li>
+</ul>
+</section>
+<section id="iterative-refinement" class="level3" data-number="10.5.3">
+<h3 data-number="10.5.3" class="anchored" data-anchor-id="iterative-refinement"><span class="header-section-number">10.5.3</span> Iterative Refinement</h3>
+<p>The blueprint seed is refined iteratively as:</p>
+<ul>
+<li>Retrieval provides specific patterns and blueprint fragments</li>
+<li>Composition adds and merges architectural elements</li>
+<li>Evaluation identifies weaknesses and improvement opportunities</li>
+<li>Human review provides feedback and corrections</li>
+</ul>
+<p>Each iteration updates the blueprint seed, progressively transforming it from a rough sketch into a detailed, validated architecture.</p>
+</section>
+</section>
+<section id="intent-state-management" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="intent-state-management"><span class="header-section-number">10.6</span> Intent State Management</h2>
+<p>Intent is not static. It evolves through the architecture generation process as new information becomes available.</p>
+<section id="state-transitions" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="state-transitions"><span class="header-section-number">10.6.1</span> State Transitions</h3>
+<p>Intent undergoes several state transitions:</p>
+<p><strong>Initial State</strong></p>
+<ul>
+<li>Captures the user’s initial design request</li>
+<li>Contains many unknown slots</li>
+<li>May contain ambiguities and contradictions</li>
+</ul>
+<p><strong>Clarified State</strong></p>
+<ul>
+<li>Unknown slots are filled through clarification</li>
+<li>Ambiguities are resolved</li>
+<li>Contradictions are addressed through prioritization</li>
+</ul>
+<p><strong>Refined State</strong></p>
+<ul>
+<li>Adjusted based on retrieval results</li>
+<li>Modified through composition feedback</li>
+<li>Updated through human review</li>
+</ul>
+<p><strong>Final State</strong></p>
+<ul>
+<li>Complete and consistent</li>
+<li>Sufficient to guide blueprint generation</li>
+<li>Frozen before final generation</li>
+</ul>
+</section>
+<section id="intent-versioning" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="intent-versioning"><span class="header-section-number">10.6.2</span> Intent Versioning</h3>
+<p>Because intent evolves, the system must track different versions of the intent object.</p>
+<p>Intent versioning ensures:</p>
+<ul>
+<li><strong>Reproducibility</strong> — architectures can be regenerated from the same intent version</li>
+<li><strong>Traceability</strong> — the relationship between intent changes and architectural changes is clear</li>
+<li><strong>Auditability</strong> — the evolution of the design intent is documented</li>
+<li><strong>Comparison</strong> — different intent versions can be compared and analyzed</li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.7</span> Summary</h2>
+<p>The intent ontology provides the structured foundation for architecture generation.</p>
+<p>By transforming natural language intent into a structured object with explicit fields, unknown slots, confidence scores, and assumptions, the system ensures that:</p>
+<ul>
+<li><strong>Uncertainty is visible</strong> — missing information is explicitly represented</li>
+<li><strong>Decisions are grounded</strong> — all architectural elements trace back to intent fields</li>
+<li><strong>Iteration is guided</strong> — clarification targets specific gaps</li>
+<li><strong>Traceability is maintained</strong> — the evolution of intent is documented</li>
+</ul>
+<p>The intent object serves as the <strong>seed</strong> for architecture generation, providing the initial structure that is progressively refined through retrieval, composition, evaluation, and iteration into a complete, validated blueprint pack.</p>
+<p>The next chapters will describe how this intent seed drives the retrieval of architectural knowledge and the construction of candidate architectures.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter3.html" class="pagination-link" aria-label="Contracts: What the Engine Must Guarantee">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter5.html" class="pagination-link" aria-label="Questioning and Clarification as a System">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

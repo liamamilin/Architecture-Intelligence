@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; The Composer Engine – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter10.html" rel="next">
+<link href="./chapter8.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter8.html">Governance and Safety</a></li><li class="breadcrumb-item"><a href="./chapter9.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-of-composition-in-architecture-intelligence" id="toc-the-role-of-composition-in-architecture-intelligence" class="nav-link active" data-scroll-target="#the-role-of-composition-in-architecture-intelligence"><span class="header-section-number">15.1</span> The Role of Composition in Architecture Intelligence</a>
+  <ul class="collapse">
+  <li><a href="#why-composition-matters" id="toc-why-composition-matters" class="nav-link" data-scroll-target="#why-composition-matters"><span class="header-section-number">15.1.1</span> Why Composition Matters</a></li>
+  <li><a href="#composition-challenges" id="toc-composition-challenges" class="nav-link" data-scroll-target="#composition-challenges"><span class="header-section-number">15.1.2</span> Composition Challenges</a></li>
+  </ul></li>
+  <li><a href="#composer-inputs" id="toc-composer-inputs" class="nav-link" data-scroll-target="#composer-inputs"><span class="header-section-number">15.2</span> Composer Inputs</a>
+  <ul class="collapse">
+  <li><a href="#input-1-intent-representation" id="toc-input-1-intent-representation" class="nav-link" data-scroll-target="#input-1-intent-representation"><span class="header-section-number">15.2.1</span> Input 1: Intent Representation</a></li>
+  <li><a href="#input-2-candidate-asset-set" id="toc-input-2-candidate-asset-set" class="nav-link" data-scroll-target="#input-2-candidate-asset-set"><span class="header-section-number">15.2.2</span> Input 2: Candidate Asset Set</a></li>
+  <li><a href="#input-3-policy-layer" id="toc-input-3-policy-layer" class="nav-link" data-scroll-target="#input-3-policy-layer"><span class="header-section-number">15.2.3</span> Input 3: Policy Layer</a></li>
+  </ul></li>
+  <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization"><span class="header-section-number">15.3</span> Normalization</a>
+  <ul class="collapse">
+  <li><a href="#why-normalization-matters" id="toc-why-normalization-matters" class="nav-link" data-scroll-target="#why-normalization-matters"><span class="header-section-number">15.3.1</span> Why Normalization Matters</a></li>
+  <li><a href="#normalization-steps" id="toc-normalization-steps" class="nav-link" data-scroll-target="#normalization-steps"><span class="header-section-number">15.3.2</span> Normalization Steps</a></li>
+  <li><a href="#canonical-representation" id="toc-canonical-representation" class="nav-link" data-scroll-target="#canonical-representation"><span class="header-section-number">15.3.3</span> Canonical Representation</a></li>
+  </ul></li>
+  <li><a href="#slot-by-slot-merge" id="toc-slot-by-slot-merge" class="nav-link" data-scroll-target="#slot-by-slot-merge"><span class="header-section-number">15.4</span> Slot-by-Slot Merge</a>
+  <ul class="collapse">
+  <li><a href="#blueprint-kernel-slots" id="toc-blueprint-kernel-slots" class="nav-link" data-scroll-target="#blueprint-kernel-slots"><span class="header-section-number">15.4.1</span> Blueprint Kernel Slots</a></li>
+  <li><a href="#merge-process" id="toc-merge-process" class="nav-link" data-scroll-target="#merge-process"><span class="header-section-number">15.4.2</span> Merge Process</a></li>
+  <li><a href="#merge-rules" id="toc-merge-rules" class="nav-link" data-scroll-target="#merge-rules"><span class="header-section-number">15.4.3</span> Merge Rules</a></li>
+  <li><a href="#example-component-slot-merge" id="toc-example-component-slot-merge" class="nav-link" data-scroll-target="#example-component-slot-merge"><span class="header-section-number">15.4.4</span> Example: Component Slot Merge</a></li>
+  </ul></li>
+  <li><a href="#conflict-detection" id="toc-conflict-detection" class="nav-link" data-scroll-target="#conflict-detection"><span class="header-section-number">15.5</span> Conflict Detection</a>
+  <ul class="collapse">
+  <li><a href="#conflict-categories" id="toc-conflict-categories" class="nav-link" data-scroll-target="#conflict-categories"><span class="header-section-number">15.5.1</span> Conflict Categories</a></li>
+  <li><a href="#conflict-detection-methods" id="toc-conflict-detection-methods" class="nav-link" data-scroll-target="#conflict-detection-methods"><span class="header-section-number">15.5.2</span> Conflict Detection Methods</a></li>
+  <li><a href="#conflict-reporting" id="toc-conflict-reporting" class="nav-link" data-scroll-target="#conflict-reporting"><span class="header-section-number">15.5.3</span> Conflict Reporting</a></li>
+  </ul></li>
+  <li><a href="#conflict-resolution-strategies" id="toc-conflict-resolution-strategies" class="nav-link" data-scroll-target="#conflict-resolution-strategies"><span class="header-section-number">15.6</span> Conflict Resolution Strategies</a>
+  <ul class="collapse">
+  <li><a href="#resolution-strategy-taxonomy" id="toc-resolution-strategy-taxonomy" class="nav-link" data-scroll-target="#resolution-strategy-taxonomy"><span class="header-section-number">15.6.1</span> Resolution Strategy Taxonomy</a></li>
+  <li><a href="#strategy-1-prompt-based-resolution" id="toc-strategy-1-prompt-based-resolution" class="nav-link" data-scroll-target="#strategy-1-prompt-based-resolution"><span class="header-section-number">15.6.2</span> Strategy 1: Prompt-Based Resolution</a></li>
+  <li><a href="#strategy-2-adaptation" id="toc-strategy-2-adaptation" class="nav-link" data-scroll-target="#strategy-2-adaptation"><span class="header-section-number">15.6.3</span> Strategy 2: Adaptation</a></li>
+  <li><a href="#strategy-3-policy-override" id="toc-strategy-3-policy-override" class="nav-link" data-scroll-target="#strategy-3-policy-override"><span class="header-section-number">15.6.4</span> Strategy 3: Policy Override</a></li>
+  <li><a href="#strategy-4-failure" id="toc-strategy-4-failure" class="nav-link" data-scroll-target="#strategy-4-failure"><span class="header-section-number">15.6.5</span> Strategy 4: Failure</a></li>
+  <li><a href="#resolution-selection" id="toc-resolution-selection" class="nav-link" data-scroll-target="#resolution-selection"><span class="header-section-number">15.6.6</span> Resolution Selection</a></li>
+  </ul></li>
+  <li><a href="#composition-output" id="toc-composition-output" class="nav-link" data-scroll-target="#composition-output"><span class="header-section-number">15.7</span> Composition Output</a>
+  <ul class="collapse">
+  <li><a href="#output-1-merged-blueprint" id="toc-output-1-merged-blueprint" class="nav-link" data-scroll-target="#output-1-merged-blueprint"><span class="header-section-number">15.7.1</span> Output 1: Merged Blueprint</a></li>
+  <li><a href="#output-2-conflict-report" id="toc-output-2-conflict-report" class="nav-link" data-scroll-target="#output-2-conflict-report"><span class="header-section-number">15.7.2</span> Output 2: Conflict Report</a></li>
+  <li><a href="#output-3-decision-log" id="toc-output-3-decision-log" class="nav-link" data-scroll-target="#output-3-decision-log"><span class="header-section-number">15.7.3</span> Output 3: Decision Log</a></li>
+  </ul></li>
+  <li><a href="#composition-governance" id="toc-composition-governance" class="nav-link" data-scroll-target="#composition-governance"><span class="header-section-number">15.8</span> Composition Governance</a>
+  <ul class="collapse">
+  <li><a href="#evidence-requirements" id="toc-evidence-requirements" class="nav-link" data-scroll-target="#evidence-requirements"><span class="header-section-number">15.8.1</span> Evidence Requirements</a></li>
+  <li><a href="#confidence-scoring" id="toc-confidence-scoring" class="nav-link" data-scroll-target="#confidence-scoring"><span class="header-section-number">15.8.2</span> Confidence Scoring</a></li>
+  <li><a href="#completeness-checking" id="toc-completeness-checking" class="nav-link" data-scroll-target="#completeness-checking"><span class="header-section-number">15.8.3</span> Completeness Checking</a></li>
+  <li><a href="#safety-considerations" id="toc-safety-considerations" class="nav-link" data-scroll-target="#safety-considerations"><span class="header-section-number">15.8.4</span> Safety Considerations</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.9</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter8.html">Governance and Safety</a></li><li class="breadcrumb-item"><a href="./chapter9.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The composer engine is the subsystem responsible for transforming retrieved architectural elements into a <strong>coherent candidate architecture</strong>.</p>
+<p>Up to this point in the pipeline, the architecture intelligence engine has collected a variety of inputs: patterns, blueprint fragments, and structural hints derived from the design intent. These elements are individually useful but do not yet form a complete system design.</p>
+<p>The composer engine performs the task of <strong>structural integration</strong>.</p>
+<p>It merges architectural assets into a single blueprint structure while enforcing compatibility rules and detecting conflicts. This process transforms a collection of independent elements into a unified architectural representation that can later be evaluated and generated as a blueprint pack.</p>
+<section id="the-role-of-composition-in-architecture-intelligence" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="the-role-of-composition-in-architecture-intelligence"><span class="header-section-number">15.1</span> The Role of Composition in Architecture Intelligence</h2>
+<section id="why-composition-matters" class="level3" data-number="15.1.1">
+<h3 data-number="15.1.1" class="anchored" data-anchor-id="why-composition-matters"><span class="header-section-number">15.1.1</span> Why Composition Matters</h3>
+<p>Composition is the critical step where architectural knowledge becomes an actual system design.</p>
+<p>Without composition, the retrieval stages would produce only:</p>
+<ul>
+<li>A collection of independent patterns</li>
+<li>A set of blueprint fragments</li>
+<li>A list of potential components and interfaces</li>
+</ul>
+<p>With composition, these elements become:</p>
+<ul>
+<li>A unified system structure</li>
+<li>An integrated component architecture</li>
+<li>A coherent set of interfaces</li>
+<li>A complete workflow design</li>
+</ul>
+</section>
+<section id="composition-challenges" class="level3" data-number="15.1.2">
+<h3 data-number="15.1.2" class="anchored" data-anchor-id="composition-challenges"><span class="header-section-number">15.1.2</span> Composition Challenges</h3>
+<p>Composition faces several challenges:</p>
+<p><strong>Structural incompatibility</strong></p>
+<ul>
+<li>Different patterns may have incompatible component structures</li>
+<li>Blueprint fragments may have conflicting interfaces</li>
+<li>Retrieved elements may have contradictory workflow assumptions</li>
+</ul>
+<p><strong>Semantic gaps</strong></p>
+<ul>
+<li>Different elements may use different terminology</li>
+<li>Similar concepts may be represented differently</li>
+<li>Domain-specific assumptions may not align</li>
+</ul>
+<p><strong>Constraint conflicts</strong></p>
+<ul>
+<li>Patterns may impose conflicting constraints</li>
+<li>Blueprints may have incompatible requirements</li>
+<li>Intent constraints may conflict with pattern assumptions</li>
+</ul>
+<p><strong>Combinatorial complexity</strong></p>
+<ul>
+<li>Many possible ways to combine elements</li>
+<li>Need to evaluate multiple compositions</li>
+<li>Must find optimal or acceptable arrangements</li>
+</ul>
+<p>The composer engine addresses these challenges through systematic, rules-based composition.</p>
+</section>
+</section>
+<section id="composer-inputs" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="composer-inputs"><span class="header-section-number">15.2</span> Composer Inputs</h2>
+<p>The composer engine operates on three categories of inputs.</p>
+<section id="input-1-intent-representation" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="input-1-intent-representation"><span class="header-section-number">15.2.1</span> Input 1: Intent Representation</h3>
+<p>Intent provides the design objective and defines the constraints within which the architecture must operate.</p>
+<p>The intent representation includes:</p>
+<ul>
+<li><strong>Problem definition</strong> — what the system is supposed to do</li>
+<li><strong>Capability requirements</strong> — what capabilities the system must provide</li>
+<li><strong>Constraint specifications</strong> — operational limitations and requirements</li>
+<li><strong>Preference indications</strong> — optional architectural tendencies</li>
+<li><strong>Non-goal declarations</strong> — what the system should not attempt</li>
+</ul>
+<p>The intent serves as the <strong>north star</strong> for composition, ensuring that the resulting architecture satisfies the design requirements.</p>
+</section>
+<section id="input-2-candidate-asset-set" class="level3" data-number="15.2.2">
+<h3 data-number="15.2.2" class="anchored" data-anchor-id="input-2-candidate-asset-set"><span class="header-section-number">15.2.2</span> Input 2: Candidate Asset Set</h3>
+<p>This set includes patterns, blueprint fragments, and architectural elements retrieved during earlier stages of the pipeline.</p>
+<p>The candidate asset set may contain:</p>
+<ul>
+<li><strong>Patterns</strong> — structural motifs with variants and constraints</li>
+<li><strong>Blueprint fragments</strong> — partial system structures</li>
+<li><strong>Complete blueprints</strong> — adapted from retrieved architectures</li>
+<li><strong>Component templates</strong> — reusable component definitions</li>
+<li><strong>Interface specifications</strong> — communication contracts</li>
+</ul>
+<p>Each asset is accompanied by:</p>
+<ul>
+<li>Evidence references</li>
+<li>Confidence scores</li>
+<li>Constraint specifications</li>
+<li>Compatibility metadata</li>
+</ul>
+<p>The candidate asset set provides the <strong>building blocks</strong> for composition.</p>
+</section>
+<section id="input-3-policy-layer" class="level3" data-number="15.2.3">
+<h3 data-number="15.2.3" class="anchored" data-anchor-id="input-3-policy-layer"><span class="header-section-number">15.2.3</span> Input 3: Policy Layer</h3>
+<p>Policies define rules that govern architectural composition.</p>
+<p>Policies may include:</p>
+<ul>
+<li><strong>Organizational architecture standards</strong> — required patterns or structures</li>
+<li><strong>Security policies</strong> — security requirements and constraints</li>
+<li><strong>Compliance requirements</strong> — regulatory or industry compliance</li>
+<li><strong>Domain-specific constraints</strong> — domain-specific architectural rules</li>
+<li><strong>Technology preferences</strong> — preferred or required technologies</li>
+</ul>
+<p>Policies act as <strong>constraints and directives</strong> that composition must respect.</p>
+<p>Together, these inputs form the context within which the composer constructs the candidate architecture.</p>
+</section>
+</section>
+<section id="normalization" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="normalization"><span class="header-section-number">15.3</span> Normalization</h2>
+<p>Architectural assets retrieved from datasets may vary in structure, naming conventions, and representation formats.</p>
+<p>Before merging can occur, the composer engine must transform all inputs into a <strong>canonical representation</strong>.</p>
+<section id="why-normalization-matters" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="why-normalization-matters"><span class="header-section-number">15.3.1</span> Why Normalization Matters</h3>
+<p>Normalization is essential because:</p>
+<ul>
+<li><strong>Different sources</strong> may use different schemas and conventions</li>
+<li><strong>Different domains</strong> may have different terminologies</li>
+<li><strong>Different time periods</strong> may have different architectural practices</li>
+<li><strong>Different authors</strong> may have different documentation styles</li>
+</ul>
+<p>Without normalization, composition would fail due to:</p>
+<ul>
+<li>Schema mismatches</li>
+<li>Name collisions</li>
+<li>Semantic ambiguity</li>
+<li>Structural incompatibility</li>
+</ul>
+</section>
+<section id="normalization-steps" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="normalization-steps"><span class="header-section-number">15.3.2</span> Normalization Steps</h3>
+<p>Normalization involves several transformations:</p>
+<p><strong>Schema alignment</strong></p>
+<ul>
+<li>Convert all assets to the blueprint kernel schema</li>
+<li>Map different schema elements to canonical elements</li>
+<li>Handle schema version differences</li>
+<li>Normalize data types and formats</li>
+</ul>
+<p><strong>Entity identifier normalization</strong></p>
+<ul>
+<li>Standardize component names and IDs</li>
+<li>Resolve naming collisions</li>
+<li>Establish consistent naming conventions</li>
+<li>Create unique identifiers where needed</li>
+</ul>
+<p><strong>Interface contract alignment</strong></p>
+<ul>
+<li>Normalize interface specifications</li>
+<li>Align communication protocol definitions</li>
+<li>Standardize data exchange formats</li>
+<li>Harmonize interaction patterns</li>
+</ul>
+<p><strong>Workflow representation normalization</strong></p>
+<ul>
+<li>Convert workflow descriptions to canonical format</li>
+<li>Normalize workflow step representations</li>
+<li>Align orchestration pattern definitions</li>
+<li>Standardize control flow representations</li>
+</ul>
+<p><strong>Constraint normalization</strong></p>
+<ul>
+<li>Express constraints in a common format</li>
+<li>Align constraint definitions</li>
+<li>Standardize constraint parameters</li>
+<li>Handle constraint conflicts</li>
+</ul>
+</section>
+<section id="canonical-representation" class="level3" data-number="15.3.3">
+<h3 data-number="15.3.3" class="anchored" data-anchor-id="canonical-representation"><span class="header-section-number">15.3.3</span> Canonical Representation</h3>
+<p>The result of normalization is a <strong>canonical representation</strong> of each asset in the blueprint kernel schema.</p>
+<p>For example, a pattern retrieved from a pattern library might be normalized to:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pattern</span><span class="kw">:</span><span class="at"> event_streaming</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">canonical_representation</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">components</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> event_producer</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> message_broker</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> event_consumer</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">interfaces</span><span class="kw">:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">producer_to_broker</span><span class="kw">:</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">protocol</span><span class="kw">:</span><span class="at"> kafka</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">format</span><span class="kw">:</span><span class="at"> json</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">broker_to_consumer</span><span class="kw">:</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">protocol</span><span class="kw">:</span><span class="at"> kafka</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">format</span><span class="kw">:</span><span class="at"> json</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflows</span><span class="kw">:</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">publish_event</span><span class="kw">:</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> produce_event</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> broker_routing</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="kw">-</span><span class="at"> consumer_processing</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">constraints</span><span class="kw">:</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">ordering</span><span class="kw">:</span><span class="at"> at_least_once</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">latency</span><span class="kw">:</span><span class="at"> sub_second</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Normalization effectively creates a <strong>common structural language</strong> across all retrieved elements.</p>
+</section>
+</section>
+<section id="slot-by-slot-merge" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="slot-by-slot-merge"><span class="header-section-number">15.4</span> Slot-by-Slot Merge</h2>
+<p>Once normalization has been completed, the composer performs a <strong>slot-by-slot merge</strong> of architectural elements.</p>
+<section id="blueprint-kernel-slots" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="blueprint-kernel-slots"><span class="header-section-number">15.4.1</span> Blueprint Kernel Slots</h3>
+<p>The blueprint kernel defines a set of structural slots representing major aspects of the system:</p>
+<ul>
+<li><strong>Goals</strong> — the objectives the system aims to achieve</li>
+<li><strong>Capabilities</strong> — the functional capabilities the system provides</li>
+<li><strong>Components</strong> — the structural elements that implement capabilities</li>
+<li><strong>Interfaces</strong> — the communication contracts between components</li>
+<li><strong>Data structures</strong> — the data models used by the system</li>
+<li><strong>Workflows</strong> — the operational logic that orchestrates components</li>
+<li><strong>Constraints</strong> — the limitations and requirements the system must satisfy</li>
+</ul>
+</section>
+<section id="merge-process" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="merge-process"><span class="header-section-number">15.4.2</span> Merge Process</h3>
+<p>For each slot, the composer:</p>
+<ol type="1">
+<li><strong>Examines the slot</strong> — what are the requirements and current contents?</li>
+<li><strong>Identifies contributing assets</strong> — which assets provide elements for this slot?</li>
+<li><strong>Applies merge rules</strong> — how should these elements be combined?</li>
+<li><strong>Resolves conflicts</strong> — what happens when elements conflict?</li>
+<li><strong>Populates the slot</strong> — what is the final slot contents?</li>
+</ol>
+</section>
+<section id="merge-rules" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="merge-rules"><span class="header-section-number">15.4.3</span> Merge Rules</h3>
+<p>Merge rules define how multiple assets contribute to slots.</p>
+<p>Common merge strategies include:</p>
+<p><strong>Union merge</strong></p>
+<ul>
+<li>Combine all elements from all assets</li>
+<li>Remove duplicates</li>
+<li>Example: union of all components from multiple patterns</li>
+</ul>
+<p><strong>Priority merge</strong></p>
+<ul>
+<li>Prefer elements from higher-priority assets</li>
+<li>Use priority to resolve conflicts</li>
+<li>Example: prefer policy-mandated components over pattern-suggested components</li>
+</ul>
+<p><strong>Variant selection</strong></p>
+<ul>
+<li>Choose one variant among several alternatives</li>
+<li>Use constraints to guide selection</li>
+<li>Example: select one communication model among several options</li>
+</ul>
+<p><strong>Integration merge</strong></p>
+<ul>
+<li>Integrate elements from multiple sources</li>
+<li>Create composite structures</li>
+<li>Example: combine workflows from multiple patterns into an integrated workflow</li>
+</ul>
+<p><strong>Replacement merge</strong></p>
+<ul>
+<li>Replace existing elements with new ones</li>
+<li>Use when new elements are more appropriate</li>
+<li>Example: replace a component with a better alternative from another asset</li>
+</ul>
+</section>
+<section id="example-component-slot-merge" class="level3" data-number="15.4.4">
+<h3 data-number="15.4.4" class="anchored" data-anchor-id="example-component-slot-merge"><span class="header-section-number">15.4.4</span> Example: Component Slot Merge</h3>
+<p>For the component slot, the composer might:</p>
+<ol type="1">
+<li>Collect components from all patterns, blueprint fragments, and policy requirements</li>
+<li>Remove duplicate components (same component from multiple sources)</li>
+<li>Resolve naming conflicts (different names for similar components)</li>
+<li>Identify required components (mandated by policy or intent)</li>
+<li>Select optional components (from patterns based on relevance)</li>
+<li>Add any missing components (identified by intent but not in assets)</li>
+<li>Produce the final component list</li>
+</ol>
+<p>The result of this stage is a <strong>partially assembled blueprint structure</strong>.</p>
+</section>
+</section>
+<section id="conflict-detection" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="conflict-detection"><span class="header-section-number">15.5</span> Conflict Detection</h2>
+<p>Architectural elements drawn from different sources may introduce structural conflicts.</p>
+<p>Conflict detection identifies situations in which merged elements cannot coexist within a coherent architecture.</p>
+<section id="conflict-categories" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="conflict-categories"><span class="header-section-number">15.5.1</span> Conflict Categories</h3>
+<p>Conflicts are categorized using the conflict taxonomy defined in the System Composition specification.</p>
+<p>Common categories include:</p>
+<p><strong>Interface incompatibility</strong></p>
+<ul>
+<li>Components require incompatible interface definitions</li>
+<li>Communication protocols conflict</li>
+<li>Data exchange formats don’t match</li>
+<li>Interaction patterns are incompatible</li>
+</ul>
+<p><strong>Contradictory data ownership models</strong></p>
+<ul>
+<li>Different patterns assume different data ownership</li>
+<li>Data is owned by multiple conflicting entities</li>
+<li>Data access patterns conflict</li>
+<li>Data consistency requirements conflict</li>
+</ul>
+<p><strong>Incompatible workflow orchestration strategies</strong></p>
+<ul>
+<li>Patterns assume different orchestration models</li>
+<li>Workflow steps conflict in sequence</li>
+<li>Control flow assumptions conflict</li>
+<li>Error handling strategies conflict</li>
+</ul>
+<p><strong>Infrastructure dependency conflicts</strong></p>
+<ul>
+<li>Patterns require different infrastructure</li>
+<li>Infrastructure requirements conflict</li>
+<li>Deployment models are incompatible</li>
+<li>Resource requirements cannot be simultaneously satisfied</li>
+</ul>
+<p><strong>Constraint conflicts</strong></p>
+<ul>
+<li>Patterns impose conflicting constraints</li>
+<li>Intent constraints conflict with pattern constraints</li>
+<li>Policy constraints conflict with pattern assumptions</li>
+</ul>
+</section>
+<section id="conflict-detection-methods" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="conflict-detection-methods"><span class="header-section-number">15.5.2</span> Conflict Detection Methods</h3>
+<p>The composer uses several methods to detect conflicts:</p>
+<p><strong>Schema-based detection</strong></p>
+<ul>
+<li>Check for structural incompatibilities</li>
+<li>Verify interface contract compatibility</li>
+<li>Validate constraint consistency</li>
+<li>Check for structural violations</li>
+</ul>
+<p><strong>Semantic analysis</strong></p>
+<ul>
+<li>Analyze component relationships</li>
+<li>Check for semantic conflicts</li>
+<li>Validate logical consistency</li>
+<li>Identify hidden dependencies</li>
+</ul>
+<p><strong>Pattern conflict metadata</strong></p>
+<ul>
+<li>Use predefined conflict information from pattern catalogs</li>
+<li>Check for known incompatibilities</li>
+<li>Apply conflict rules</li>
+<li>Reference historical conflict data</li>
+</ul>
+<p><strong>Constraint analysis</strong></p>
+<ul>
+<li>Check for contradictory constraints</li>
+<li>Verify constraint satisfaction</li>
+<li>Identify constraint conflicts</li>
+<li>Assess constraint impact</li>
+</ul>
+</section>
+<section id="conflict-reporting" class="level3" data-number="15.5.3">
+<h3 data-number="15.5.3" class="anchored" data-anchor-id="conflict-reporting"><span class="header-section-number">15.5.3</span> Conflict Reporting</h3>
+<p>When conflicts are detected, they are reported with:</p>
+<ul>
+<li><strong>Conflict type</strong> — category of the conflict</li>
+<li><strong>Conflict source</strong> — which elements are involved</li>
+<li><strong>Conflict severity</strong> — how serious the conflict is</li>
+<li><strong>Conflict description</strong> — what the conflict is</li>
+<li><strong>Conflict context</strong> — where the conflict occurs</li>
+</ul>
+<p>Conflict detection therefore acts as a structural integrity check within the composition process.</p>
+</section>
+</section>
+<section id="conflict-resolution-strategies" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="conflict-resolution-strategies"><span class="header-section-number">15.6</span> Conflict Resolution Strategies</h2>
+<p>When conflicts are detected, the composer engine must determine how to resolve them.</p>
+<section id="resolution-strategy-taxonomy" class="level3" data-number="15.6.1">
+<h3 data-number="15.6.1" class="anchored" data-anchor-id="resolution-strategy-taxonomy"><span class="header-section-number">15.6.1</span> Resolution Strategy Taxonomy</h3>
+<p>Several resolution strategies may be applied depending on the nature of the conflict.</p>
+</section>
+<section id="strategy-1-prompt-based-resolution" class="level3" data-number="15.6.2">
+<h3 data-number="15.6.2" class="anchored" data-anchor-id="strategy-1-prompt-based-resolution"><span class="header-section-number">15.6.2</span> Strategy 1: Prompt-Based Resolution</h3>
+<p>If the conflict represents a design decision that requires user input, the system may present the alternatives to the user and request clarification.</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Trade-offs between equally valid options</li>
+<li>Domain-specific decisions requiring expertise</li>
+<li>Architectural choices with significant implications</li>
+<li>Situations where human judgment is required</li>
+</ul>
+<p><strong>Process:</strong></p>
+<ol type="1">
+<li>Identify the conflict</li>
+<li>Present the conflicting options</li>
+<li>Explain the implications of each option</li>
+<li>Request user selection</li>
+<li>Apply the selected resolution</li>
+</ol>
+<p><strong>Example:</strong></p>
+<pre><code>Conflict: Communication model selection
+Options:
+  A. Synchronous request-response (low latency, high coupling)
+  B. Asynchronous event messaging (higher latency, low coupling)
+
+Implications:
+  A: Better for real-time operations, harder to scale
+  B: Better for scalability, requires different error handling
+
+Please select: [A/B]</code></pre>
+</section>
+<section id="strategy-2-adaptation" class="level3" data-number="15.6.3">
+<h3 data-number="15.6.3" class="anchored" data-anchor-id="strategy-2-adaptation"><span class="header-section-number">15.6.3</span> Strategy 2: Adaptation</h3>
+<p>The composer may modify certain architectural elements in order to make them compatible.</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Minor structural differences that can be reconciled</li>
+<li>Interface incompatibilities that can be bridged</li>
+<li>Workflow conflicts that can be adjusted</li>
+<li>Constraint conflicts that can be relaxed</li>
+</ul>
+<p><strong>Process:</strong></p>
+<ol type="1">
+<li>Analyze the conflict</li>
+<li>Determine what modifications are needed</li>
+<li>Design the adaptation</li>
+<li>Apply the modifications</li>
+<li>Verify the adaptation resolves the conflict</li>
+</ol>
+<p><strong>Example adaptations:</strong></p>
+<ul>
+<li><strong>Adapter insertion</strong> — add an adapter component to bridge incompatible interfaces</li>
+<li><strong>Interface transformation</strong> — modify interface definitions to achieve compatibility</li>
+<li><strong>Workflow adjustment</strong> — modify workflow steps to resolve conflicts</li>
+<li><strong>Constraint relaxation</strong> — relax non-critical constraints to allow coexistence</li>
+</ul>
+</section>
+<section id="strategy-3-policy-override" class="level3" data-number="15.6.4">
+<h3 data-number="15.6.4" class="anchored" data-anchor-id="strategy-3-policy-override"><span class="header-section-number">15.6.4</span> Strategy 3: Policy Override</h3>
+<p>If an organizational policy specifies a preferred architecture style or technology choice, the composer may override conflicting elements in favor of the policy-compliant option.</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Policies mandate specific approaches</li>
+<li>Compliance requirements force certain decisions</li>
+<li>Organizational standards require particular patterns</li>
+<li>Regulatory requirements dictate specific structures</li>
+</ul>
+<p><strong>Process:</strong></p>
+<ol type="1">
+<li>Identify applicable policies</li>
+<li>Determine which policy applies to the conflict</li>
+<li>Apply the policy-mandated resolution</li>
+<li>Document the policy override</li>
+<li>Verify compliance</li>
+</ol>
+</section>
+<section id="strategy-4-failure" class="level3" data-number="15.6.5">
+<h3 data-number="15.6.5" class="anchored" data-anchor-id="strategy-4-failure"><span class="header-section-number">15.6.5</span> Strategy 4: Failure</h3>
+<p>If no viable resolution exists, the composer may terminate the merge process and report the conflict as unsatisfiable.</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Fundamental incompatibilities that cannot be resolved</li>
+<li>Conflicts that would produce invalid architectures</li>
+<li>Situations where resolution would violate critical constraints</li>
+<li>Conflicts that exceed architectural feasibility</li>
+</ul>
+<p><strong>Process:</strong></p>
+<ol type="1">
+<li>Determine that the conflict is unsolvable</li>
+<li>Report the conflict with clear explanation</li>
+<li>Terminate the composition process</li>
+<li>Return the conflict report to the improvement loop</li>
+</ol>
+</section>
+<section id="resolution-selection" class="level3" data-number="15.6.6">
+<h3 data-number="15.6.6" class="anchored" data-anchor-id="resolution-selection"><span class="header-section-number">15.6.6</span> Resolution Selection</h3>
+<p>The composer must select the appropriate resolution strategy based on:</p>
+<ul>
+<li><strong>Conflict severity</strong> — how serious is the conflict?</li>
+<li><strong>Conflict type</strong> — what category of conflict is it?</li>
+<li><strong>Policy applicability</strong> — do policies mandate a resolution?</li>
+<li><strong>User availability</strong> — can the user be consulted?</li>
+<li><strong>Feasibility</strong> — is a resolution technically possible?</li>
+<li><strong>Cost</strong> — what is the cost of different resolution options?</li>
+</ul>
+<p>Selecting the correct resolution strategy is essential to maintaining architectural coherence.</p>
+</section>
+</section>
+<section id="composition-output" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="composition-output"><span class="header-section-number">15.7</span> Composition Output</h2>
+<p>After merging and conflict resolution have been completed, the composer engine produces three primary outputs.</p>
+<section id="output-1-merged-blueprint" class="level3" data-number="15.7.1">
+<h3 data-number="15.7.1" class="anchored" data-anchor-id="output-1-merged-blueprint"><span class="header-section-number">15.7.1</span> Output 1: Merged Blueprint</h3>
+<p>The merged blueprint represents the integrated architecture constructed from the retrieved assets.</p>
+<p>The merged blueprint includes:</p>
+<ul>
+<li><strong>Complete structure</strong> — all blueprint kernel slots populated</li>
+<li><strong>Integrated components</strong> — combined component architecture</li>
+<li><strong>Unified interfaces</strong> — consistent interface definitions</li>
+<li><strong>Coherent workflows</strong> — integrated workflow designs</li>
+<li><strong>Consistent constraints</strong> — aligned constraint specifications</li>
+<li><strong>Evidence links</strong> — traceability to source assets</li>
+</ul>
+<p>The merged blueprint is the primary artifact passed to the evaluation subsystem.</p>
+</section>
+<section id="output-2-conflict-report" class="level3" data-number="15.7.2">
+<h3 data-number="15.7.2" class="anchored" data-anchor-id="output-2-conflict-report"><span class="header-section-number">15.7.2</span> Output 2: Conflict Report</h3>
+<p>The conflict report documents all conflicts encountered during composition, including how each conflict was resolved or why it remained unresolved.</p>
+<p>The conflict report includes:</p>
+<ul>
+<li><strong>Conflict list</strong> — all detected conflicts</li>
+<li><strong>Conflict details</strong> — type, source, severity, description</li>
+<li><strong>Resolution actions</strong> — what was done to resolve each conflict</li>
+<li><strong>Unresolved conflicts</strong> — conflicts that could not be resolved</li>
+<li><strong>Impact assessment</strong> — how conflicts affect the architecture</li>
+</ul>
+<p>The conflict report provides transparency into the composition process.</p>
+</section>
+<section id="output-3-decision-log" class="level3" data-number="15.7.3">
+<h3 data-number="15.7.3" class="anchored" data-anchor-id="output-3-decision-log"><span class="header-section-number">15.7.3</span> Output 3: Decision Log</h3>
+<p>The decision log records the reasoning steps performed by the composer engine.</p>
+<p>The decision log includes:</p>
+<ul>
+<li><strong>Pattern selections</strong> — which patterns were selected and why</li>
+<li><strong>Merge operations</strong> — how elements were merged</li>
+<li><strong>Conflict resolutions</strong> — how conflicts were resolved</li>
+<li><strong>Policy applications</strong> — which policies were applied and how</li>
+<li><strong>Adaptation actions</strong> — what modifications were made and why</li>
+</ul>
+<p>Each decision is accompanied by:</p>
+<ul>
+<li><strong>Decision identifier</strong> — unique ID for the decision</li>
+<li><strong>Decision type</strong> — category of the decision</li>
+<li><strong>Decision rationale</strong> — why the decision was made</li>
+<li><strong>Decision impact</strong> — what the decision affects</li>
+<li><strong>Evidence references</strong> — supporting evidence for the decision</li>
+</ul>
+<p>These outputs provide the structural foundation required for the next stage of the pipeline: <strong>architectural evaluation</strong>.</p>
+</section>
+</section>
+<section id="composition-governance" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="composition-governance"><span class="header-section-number">15.8</span> Composition Governance</h2>
+<p>The composer engine must operate within governance constraints to ensure reliable, trustworthy composition.</p>
+<section id="evidence-requirements" class="level3" data-number="15.8.1">
+<h3 data-number="15.8.1" class="anchored" data-anchor-id="evidence-requirements"><span class="header-section-number">15.8.1</span> Evidence Requirements</h3>
+<p>Every composition decision must be supported by evidence. The system must record:</p>
+<ul>
+<li><strong>Which elements were selected</strong> and from which sources</li>
+<li><strong>How elements were merged</strong> and what rules were applied</li>
+<li><strong>What conflicts were detected</strong> and how they were resolved</li>
+<li><strong>What adaptations were made</strong> and why they were necessary</li>
+<li><strong>What confidence levels</strong> are associated with different decisions</li>
+</ul>
+</section>
+<section id="confidence-scoring" class="level3" data-number="15.8.2">
+<h3 data-number="15.8.2" class="anchored" data-anchor-id="confidence-scoring"><span class="header-section-number">15.8.2</span> Confidence Scoring</h3>
+<p>Each decision in the composition process is assigned a confidence score based on:</p>
+<ul>
+<li><strong>Evidence strength</strong> — how strong is the supporting evidence?</li>
+<li><strong>Conflict complexity</strong> — how complex were the conflicts resolved?</li>
+<li><strong>Adaptation level</strong> — how much adaptation was required?</li>
+<li><strong>Policy alignment</strong> — how well does the decision align with policies?</li>
+<li><strong>Domain applicability</strong> — how appropriate is the decision for the domain?</li>
+</ul>
+<p>Low-confidence composition decisions are flagged for:</p>
+<ul>
+<li><strong>Additional validation</strong> during evaluation</li>
+<li><strong>Human review</strong> before final acceptance</li>
+<li><strong>Alternative consideration</strong> in iterative refinement</li>
+</ul>
+</section>
+<section id="completeness-checking" class="level3" data-number="15.8.3">
+<h3 data-number="15.8.3" class="anchored" data-anchor-id="completeness-checking"><span class="header-section-number">15.8.3</span> Completeness Checking</h3>
+<p>The composer must verify that the merged blueprint is complete, including:</p>
+<ul>
+<li><strong>All required slots populated</strong> — no mandatory slots are empty</li>
+<li><strong>All constraints satisfied</strong> — intent, policy, and pattern constraints are met</li>
+<li><strong>All relationships resolved</strong> — all dependencies and references are valid</li>
+<li><strong>All conflicts resolved</strong> — no unresolved conflicts remain</li>
+<li><strong>All evidence recorded</strong> — all decisions are traceable</li>
+</ul>
+</section>
+<section id="safety-considerations" class="level3" data-number="15.8.4">
+<h3 data-number="15.8.4" class="anchored" data-anchor-id="safety-considerations"><span class="header-section-number">15.8.4</span> Safety Considerations</h3>
+<p>Composition must consider safety:</p>
+<ul>
+<li><strong>Security implications</strong> — does the composition introduce security risks?</li>
+<li><strong>Operational risks</strong> — does the composition have operational concerns?</li>
+<li><strong>Feasibility concerns</strong> — is the resulting architecture implementable?</li>
+<li><strong>Maintainability concerns</strong> — is the resulting architecture maintainable?</li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.9</span> Summary</h2>
+<p>The composer engine is responsible for transforming architectural building blocks into coherent system structures.</p>
+<p>By employing:</p>
+<ul>
+<li><strong>Normalization</strong> — creating a common structural language</li>
+<li><strong>Slot-by-slot merging</strong> — systematically combining architectural elements</li>
+<li><strong>Conflict detection</strong> — identifying structural incompatibilities</li>
+<li><strong>Conflict resolution</strong> — resolving conflicts through appropriate strategies</li>
+<li><strong>Decision logging</strong> — maintaining complete traceability</li>
+</ul>
+<p>The composer engine ensures that architectural composition remains:</p>
+<ul>
+<li><strong>Systematic</strong> — following defined rules and processes</li>
+<li><strong>Transparent</strong> — documenting all decisions and reasoning</li>
+<li><strong>Traceable</strong> — maintaining evidence links to source assets</li>
+<li><strong>Coherent</strong> — producing unified, consistent architectures</li>
+<li><strong>Governable</strong> — operating within policy and safety constraints</li>
+</ul>
+<p>The composition stage transforms a collection of architectural elements into a unified candidate architecture ready for evaluation, representing the critical bridge between architectural knowledge and architectural design.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter8.html" class="pagination-link" aria-label="Blueprint Retrieval and Adaptation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter10.html" class="pagination-link" aria-label="View and Spec View Synthesis">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

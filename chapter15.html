@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>21&nbsp; Governance, Safety, and Anti-Hallucination – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter16.html" rel="next">
+<link href="./chapter14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter14.html">Implementation and Application</a></li><li class="breadcrumb-item"><a href="./chapter15.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-governance-challenge" id="toc-the-governance-challenge" class="nav-link active" data-scroll-target="#the-governance-challenge"><span class="header-section-number">21.1</span> The Governance Challenge</a>
+  <ul class="collapse">
+  <li><a href="#why-governance-matters" id="toc-why-governance-matters" class="nav-link" data-scroll-target="#why-governance-matters"><span class="header-section-number">21.1.1</span> Why Governance Matters</a></li>
+  <li><a href="#failure-modes" id="toc-failure-modes" class="nav-link" data-scroll-target="#failure-modes"><span class="header-section-number">21.1.2</span> Failure Modes</a></li>
+  </ul></li>
+  <li><a href="#governance-principles" id="toc-governance-principles" class="nav-link" data-scroll-target="#governance-principles"><span class="header-section-number">21.2</span> Governance Principles</a>
+  <ul class="collapse">
+  <li><a href="#principle-1-evidence-first-reasoning" id="toc-principle-1-evidence-first-reasoning" class="nav-link" data-scroll-target="#principle-1-evidence-first-reasoning"><span class="header-section-number">21.2.1</span> Principle 1: Evidence-First Reasoning</a></li>
+  <li><a href="#principle-2-confidence-thresholds" id="toc-principle-2-confidence-thresholds" class="nav-link" data-scroll-target="#principle-2-confidence-thresholds"><span class="header-section-number">21.2.2</span> Principle 2: Confidence Thresholds</a></li>
+  <li><a href="#principle-3-policy-constraints" id="toc-principle-3-policy-constraints" class="nav-link" data-scroll-target="#principle-3-policy-constraints"><span class="header-section-number">21.2.3</span> Principle 3: Policy Constraints</a></li>
+  <li><a href="#principle-4-red-team-pattern-detection" id="toc-principle-4-red-team-pattern-detection" class="nav-link" data-scroll-target="#principle-4-red-team-pattern-detection"><span class="header-section-number">21.2.4</span> Principle 4: Red-Team Pattern Detection</a></li>
+  <li><a href="#principle-5-auditability" id="toc-principle-5-auditability" class="nav-link" data-scroll-target="#principle-5-auditability"><span class="header-section-number">21.2.5</span> Principle 5: Auditability</a></li>
+  </ul></li>
+  <li><a href="#governance-implementation" id="toc-governance-implementation" class="nav-link" data-scroll-target="#governance-implementation"><span class="header-section-number">21.3</span> Governance Implementation</a>
+  <ul class="collapse">
+  <li><a href="#governance-architecture" id="toc-governance-architecture" class="nav-link" data-scroll-target="#governance-architecture"><span class="header-section-number">21.3.1</span> Governance Architecture</a></li>
+  <li><a href="#integration-points" id="toc-integration-points" class="nav-link" data-scroll-target="#integration-points"><span class="header-section-number">21.3.2</span> Integration Points</a></li>
+  <li><a href="#automated-enforcement" id="toc-automated-enforcement" class="nav-link" data-scroll-target="#automated-enforcement"><span class="header-section-number">21.3.3</span> Automated Enforcement</a></li>
+  <li><a href="#human-oversight" id="toc-human-oversight" class="nav-link" data-scroll-target="#human-oversight"><span class="header-section-number">21.3.4</span> Human Oversight</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">21.4</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter14.html">Implementation and Application</a></li><li class="breadcrumb-item"><a href="./chapter15.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture intelligence systems operate at a level where generated outputs may influence the design and construction of real software systems. Because of this influence, the system must be governed by strict operational principles that ensure transparency, reliability, and safety.</p>
+<p>Unlike traditional generative systems that focus primarily on producing plausible outputs, an architecture intelligence engine must prioritize <strong>traceability, verifiability, and policy compliance</strong>.</p>
+<p>Governance mechanisms therefore play a central role in the system. They regulate how architectural knowledge is used, how decisions are produced, and how risks associated with automated reasoning are controlled.</p>
+<p>This section describes the governance principles required to prevent architectural hallucination and maintain operational integrity.</p>
+<section id="the-governance-challenge" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="the-governance-challenge"><span class="header-section-number">21.1</span> The Governance Challenge</h2>
+<section id="why-governance-matters" class="level3" data-number="21.1.1">
+<h3 data-number="21.1.1" class="anchored" data-anchor-id="why-governance-matters"><span class="header-section-number">21.1.1</span> Why Governance Matters</h3>
+<p>Architecture intelligence systems face unique governance challenges because:</p>
+<ul>
+<li><strong>High impact</strong> — architectural decisions have significant consequences</li>
+<li><strong>Long-term effects</strong> — architectures influence systems for years</li>
+<li><strong>Multi-stakeholder</strong> — architectures affect many different stakeholders</li>
+<li><strong>Regulatory implications</strong> — architectures must comply with regulations</li>
+<li><strong>Liability concerns</strong> — incorrect architectures can cause real harm</li>
+</ul>
+</section>
+<section id="failure-modes" class="level3" data-number="21.1.2">
+<h3 data-number="21.1.2" class="anchored" data-anchor-id="failure-modes"><span class="header-section-number">21.1.2</span> Failure Modes</h3>
+<p>Without proper governance, architecture intelligence systems risk:</p>
+<p><strong>Architectural hallucination</strong> — generating architectures that appear plausible but are structurally invalid or infeasible</p>
+<p><strong>Untraceable decisions</strong> — making architectural choices without documented reasoning</p>
+<p><strong>Policy violations</strong> — producing architectures that violate organizational or regulatory requirements</p>
+<p><strong>Safety compromises</strong> — introducing security vulnerabilities or operational risks</p>
+<p><strong>Compliance failures</strong> — failing to meet regulatory or industry standards</p>
+</section>
+</section>
+<section id="governance-principles" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="governance-principles"><span class="header-section-number">21.2</span> Governance Principles</h2>
+<p>The architecture intelligence system operates according to five core governance principles.</p>
+<section id="principle-1-evidence-first-reasoning" class="level3" data-number="21.2.1">
+<h3 data-number="21.2.1" class="anchored" data-anchor-id="principle-1-evidence-first-reasoning"><span class="header-section-number">21.2.1</span> Principle 1: Evidence-First Reasoning</h3>
+<p>The first governance principle is <strong>evidence-first reasoning</strong>.</p>
+<p>In an architecture intelligence system, no architectural conclusion should be produced without supporting evidence.</p>
+<section id="evidence-sources" class="level4" data-number="21.2.1.1">
+<h4 data-number="21.2.1.1" class="anchored" data-anchor-id="evidence-sources"><span class="header-section-number">21.2.1.1</span> Evidence Sources</h4>
+<p>Evidence may originate from several sources:</p>
+<ul>
+<li><strong>Retrieved blueprints</strong> — previously designed systems</li>
+<li><strong>Architectural patterns</strong> — proven design solutions</li>
+<li><strong>Dataset statistics</strong> — observational data from architecture datasets</li>
+<li><strong>Explicit user input</strong> — user-provided requirements and preferences</li>
+<li><strong>Policy requirements</strong> — organizational or regulatory requirements</li>
+<li><strong>Domain knowledge</strong> — domain-specific architectural knowledge</li>
+</ul>
+</section>
+<section id="evidence-requirements" class="level4" data-number="21.2.1.2">
+<h4 data-number="21.2.1.2" class="anchored" data-anchor-id="evidence-requirements"><span class="header-section-number">21.2.1.2</span> Evidence Requirements</h4>
+<p>Every architectural conclusion must be accompanied by evidence that:</p>
+<ul>
+<li><strong>Is explicit</strong> — clearly stated and documented</li>
+<li><strong>Is relevant</strong> — directly relates to the architectural decision</li>
+<li><strong>Is sufficient</strong> — provides adequate justification</li>
+<li><strong>Is verifiable</strong> — can be checked and validated</li>
+</ul>
+</section>
+<section id="evidence-links" class="level4" data-number="21.2.1.3">
+<h4 data-number="21.2.1.3" class="anchored" data-anchor-id="evidence-links"><span class="header-section-number">21.2.1.3</span> Evidence Links</h4>
+<p>Evidence links allow the system to justify why a particular structural choice was made.</p>
+<p>Example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">decision</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">selected_pattern</span><span class="kw">:</span><span class="at"> event_streaming_pattern</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evidence</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> retrieval_match</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">source</span><span class="kw">:</span><span class="at"> pattern_catalog</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.87</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">signals</span><span class="kw">:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> async_workflow</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> high_throughput_events</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> statistical_support</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">source</span><span class="kw">:</span><span class="at"> dataset_analysis</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">confidence</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.82</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">      context</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        78% of high-throughput systems in the dataset</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        use event streaming patterns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="benefits" class="level4" data-number="21.2.1.4">
+<h4 data-number="21.2.1.4" class="anchored" data-anchor-id="benefits"><span class="header-section-number">21.2.1.4</span> Benefits</h4>
+<p>The evidence-first principle ensures that:</p>
+<ul>
+<li><strong>Architectural generation is grounded</strong> — in retrieved knowledge rather than speculative generation</li>
+<li><strong>Decisions are explainable</strong> — every choice can be justified</li>
+<li><strong>Quality is verifiable</strong> — evidence can be checked for validity</li>
+<li><strong>Learning is enabled</strong> — successful evidence patterns can be identified</li>
+</ul>
+<p>The evidence-first principle transforms architectural generation from an opaque process into a <strong>knowledge-driven reasoning procedure</strong>.</p>
+</section>
+</section>
+<section id="principle-2-confidence-thresholds" class="level3" data-number="21.2.2">
+<h3 data-number="21.2.2" class="anchored" data-anchor-id="principle-2-confidence-thresholds"><span class="header-section-number">21.2.2</span> Principle 2: Confidence Thresholds</h3>
+<p>Not all architectural decisions have equal certainty.</p>
+<p>Some decisions may be strongly supported by retrieved patterns and evaluation results, while others may rely on partial signals or incomplete intent information.</p>
+<p>To represent this uncertainty, the system associates each architectural decision with a <strong>confidence score</strong>.</p>
+<section id="confidence-scoring" class="level4" data-number="21.2.2.1">
+<h4 data-number="21.2.2.1" class="anchored" data-anchor-id="confidence-scoring"><span class="header-section-number">21.2.2.1</span> Confidence Scoring</h4>
+<p>Confidence scores may be derived from multiple signals:</p>
+<ul>
+<li><strong>Retrieval strength</strong> — how strong was the match during retrieval?</li>
+<li><strong>Dataset frequency</strong> — how common is this pattern in the dataset?</li>
+<li><strong>Evaluation metrics</strong> — how well does the decision satisfy quality metrics?</li>
+<li><strong>User confirmation</strong> — has the user explicitly confirmed this decision?</li>
+<li><strong>Policy alignment</strong> — how well does this decision align with policies?</li>
+</ul>
+</section>
+<section id="score-ranges" class="level4" data-number="21.2.2.2">
+<h4 data-number="21.2.2.2" class="anchored" data-anchor-id="score-ranges"><span class="header-section-number">21.2.2.2</span> Score Ranges</h4>
+<p>Confidence scores typically range from 0.0 to 1.0:</p>
+<ul>
+<li><strong>0.8-1.0</strong> — High confidence: Strong evidence, low uncertainty</li>
+<li><strong>0.5-0.8</strong> — Medium confidence: Moderate evidence, some uncertainty</li>
+<li><strong>0.2-0.5</strong> — Low confidence: Weak evidence, significant uncertainty</li>
+<li><strong>0.0-0.2</strong> — Very low confidence: Little evidence, high uncertainty</li>
+</ul>
+</section>
+<section id="threshold-policies" class="level4" data-number="21.2.2.3">
+<h4 data-number="21.2.2.3" class="anchored" data-anchor-id="threshold-policies"><span class="header-section-number">21.2.2.3</span> Threshold Policies</h4>
+<p>Governance rules define thresholds that determine how these confidence levels are presented.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confidence_thresholds</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">high_confidence_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">medium_confidence_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.5</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">low_confidence_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.2</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">policies</span><span class="kw">:</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">if confidence &gt;= 0.8</span><span class="kw">:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">action</span><span class="kw">:</span><span class="at"> accept</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">documentation</span><span class="kw">:</span><span class="at"> standard</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">if confidence &gt;= 0.5 and confidence &lt; 0.8</span><span class="kw">:</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">action</span><span class="kw">:</span><span class="at"> accept_with_review</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">documentation</span><span class="kw">:</span><span class="at"> enhanced</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">if confidence &gt;= 0.2 and confidence &lt; 0.5</span><span class="kw">:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">action</span><span class="kw">:</span><span class="at"> flag_for_review</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">documentation</span><span class="kw">:</span><span class="at"> full</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">human_review_required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">if confidence &lt; 0.2</span><span class="kw">:</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">action</span><span class="kw">:</span><span class="at"> reject</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">alternative_required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="low-confidence-handling" class="level4" data-number="21.2.2.4">
+<h4 data-number="21.2.2.4" class="anchored" data-anchor-id="low-confidence-handling"><span class="header-section-number">21.2.2.4</span> Low-Confidence Handling</h4>
+<p>Decisions that fall below a predefined threshold must be:</p>
+<ul>
+<li><strong>Visibly flagged</strong> within the blueprint pack</li>
+<li><strong>Associated with warnings</strong> explaining the low confidence</li>
+<li><strong>Marked for review</strong> by human architects</li>
+<li><strong>Documented with alternatives</strong> in case the decision needs revision</li>
+</ul>
+</section>
+<section id="benefits-1" class="level4" data-number="21.2.2.5">
+<h4 data-number="21.2.2.5" class="anchored" data-anchor-id="benefits-1"><span class="header-section-number">21.2.2.5</span> Benefits</h4>
+<p>Confidence thresholds ensure that:</p>
+<ul>
+<li><strong>Uncertainty is visible</strong> — low-confidence decisions are clearly identified</li>
+<li><strong>Risk is managed</strong> — high-risk decisions receive appropriate scrutiny</li>
+<li><strong>Human oversight is appropriate</strong> — human reviewers focus on uncertain decisions</li>
+<li><strong>Quality is maintained</strong> — only sufficiently confident decisions are accepted</li>
+</ul>
+<p>By exposing uncertainty explicitly, the system prevents low-confidence assumptions from being mistaken for verified architectural conclusions.</p>
+</section>
+</section>
+<section id="principle-3-policy-constraints" class="level3" data-number="21.2.3">
+<h3 data-number="21.2.3" class="anchored" data-anchor-id="principle-3-policy-constraints"><span class="header-section-number">21.2.3</span> Principle 3: Policy Constraints</h3>
+<p>Architecture generation must operate within policy boundaries.</p>
+<p>Organizations often impose architectural standards related to security, regulatory compliance, data governance, and infrastructure practices. These policies must be enforced regardless of the suggestions produced by generative models.</p>
+<section id="policy-types" class="level4" data-number="21.2.3.1">
+<h4 data-number="21.2.3.1" class="anchored" data-anchor-id="policy-types"><span class="header-section-number">21.2.3.1</span> Policy Types</h4>
+<p>Policy constraints typically include:</p>
+<p><strong>Security policies</strong></p>
+<ul>
+<li>Required authentication and authorization mechanisms</li>
+<li>Data encryption requirements</li>
+<li>Security boundary definitions</li>
+<li>Vulnerability management requirements</li>
+</ul>
+<p><strong>Compliance policies</strong></p>
+<ul>
+<li>Regulatory compliance (GDPR, HIPAA, SOX, etc.)</li>
+<li>Industry standards (ISO 27001, PCI DSS, etc.)</li>
+<li>Organizational standards and guidelines</li>
+<li>Audit and logging requirements</li>
+</ul>
+<p><strong>Data governance policies</strong></p>
+<ul>
+<li>Data classification requirements</li>
+<li>Data retention policies</li>
+<li>Data access controls</li>
+<li>Data residency requirements</li>
+</ul>
+<p><strong>Infrastructure policies</strong></p>
+<ul>
+<li>Approved technology stacks</li>
+<li>Deployment constraints</li>
+<li>Cloud provider restrictions</li>
+<li>Resource allocation policies</li>
+</ul>
+<p><strong>Operational policies</strong></p>
+<ul>
+<li>Monitoring and observability requirements</li>
+<li>Incident response procedures</li>
+<li>Change management processes</li>
+<li>Service level agreement (SLA) requirements</li>
+</ul>
+</section>
+<section id="policy-enforcement" class="level4" data-number="21.2.3.2">
+<h4 data-number="21.2.3.2" class="anchored" data-anchor-id="policy-enforcement"><span class="header-section-number">21.2.3.2</span> Policy Enforcement</h4>
+<p>Policy constraints therefore act as <strong>hard restrictions</strong> within the architecture intelligence pipeline.</p>
+<p>Examples of policy constraints:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">policy_constraints</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">security</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> encryption_required</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">scope</span><span class="kw">:</span><span class="at"> all_data_transmission</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">algorithm</span><span class="kw">:</span><span class="at"> TLS_1.3</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> authentication_required</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">scope</span><span class="kw">:</span><span class="at"> all_external_apis</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">method</span><span class="kw">:</span><span class="at"> OAuth2</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">compliance</span><span class="kw">:</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> data_residency</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">region</span><span class="kw">:</span><span class="at"> EU</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">data_classification</span><span class="kw">:</span><span class="at"> personal_data</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> audit_logging</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">scope</span><span class="kw">:</span><span class="at"> all_operations</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">retention_period</span><span class="kw">:</span><span class="at"> 7_years</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">infrastructure</span><span class="kw">:</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> approved_providers</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">allowed</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">AWS</span><span class="kw">,</span><span class="at"> GCP</span><span class="kw">]</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">prohibited</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">on-premises</span><span class="kw">]</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> technology_restrictions</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">prohibited</span><span class="kw">:</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> legacy_protocols</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> deprecated_libraries</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="policy-checking" class="level4" data-number="21.2.3.3">
+<h4 data-number="21.2.3.3" class="anchored" data-anchor-id="policy-checking"><span class="header-section-number">21.2.3.3</span> Policy Checking</h4>
+<p>The governance subsystem must verify that generated architectures respect these constraints.</p>
+<p>If a candidate architecture violates a policy rule, the violation must be:</p>
+<ul>
+<li><strong>Detected</strong> — identified during evaluation</li>
+<li><strong>Reported</strong> — documented with clear explanation</li>
+<li><strong>Flagged</strong> — marked as requiring correction</li>
+<li><strong>Rejected</strong> — prevented from proceeding to generation</li>
+</ul>
+</section>
+<section id="policy-exceptions" class="level4" data-number="21.2.3.4">
+<h4 data-number="21.2.3.4" class="anchored" data-anchor-id="policy-exceptions"><span class="header-section-number">21.2.3.4</span> Policy Exceptions</h4>
+<p>In some cases, policy exceptions may be requested:</p>
+<ul>
+<li><strong>Business justification</strong> — why is the exception needed?</li>
+<li><strong>Risk assessment</strong> — what are the risks of the exception?</li>
+<li><strong>Mitigation plan</strong> — how will risks be mitigated?</li>
+<li><strong>Approval process</strong> — who must approve the exception?</li>
+<li><strong>Expiration</strong> — when does the exception expire?</li>
+</ul>
+<p>Policy exceptions require explicit approval and documentation.</p>
+</section>
+<section id="benefits-2" class="level4" data-number="21.2.3.5">
+<h4 data-number="21.2.3.5" class="anchored" data-anchor-id="benefits-2"><span class="header-section-number">21.2.3.5</span> Benefits</h4>
+<p>Policy enforcement ensures that architecture intelligence systems remain:</p>
+<ul>
+<li><strong>Compliant</strong> — with organizational and regulatory requirements</li>
+<li><strong>Secure</strong> — adhering to security best practices</li>
+<li><strong>Governed</strong> — following established policies and standards</li>
+<li><strong>Accountable</strong> — providing audit trails for all decisions</li>
+</ul>
+</section>
+</section>
+<section id="principle-4-red-team-pattern-detection" class="level3" data-number="21.2.4">
+<h3 data-number="21.2.4" class="anchored" data-anchor-id="principle-4-red-team-pattern-detection"><span class="header-section-number">21.2.4</span> Principle 4: Red-Team Pattern Detection</h3>
+<p>Generative reasoning systems are susceptible to hallucinations and misleading outputs.</p>
+<p>To mitigate these risks, the architecture intelligence engine incorporates a <strong>red-team pattern detection mechanism</strong>.</p>
+<section id="red-team-patterns" class="level4" data-number="21.2.4.1">
+<h4 data-number="21.2.4.1" class="anchored" data-anchor-id="red-team-patterns"><span class="header-section-number">21.2.4.1</span> Red-Team Patterns</h4>
+<p>Red-team patterns represent known failure modes in architectural reasoning.</p>
+<p>These patterns capture situations in which generative systems tend to produce plausible but incorrect outputs.</p>
+</section>
+<section id="pattern-categories" class="level4" data-number="21.2.4.2">
+<h4 data-number="21.2.4.2" class="anchored" data-anchor-id="pattern-categories"><span class="header-section-number">21.2.4.2</span> Pattern Categories</h4>
+<p>Examples of red-team patterns include:</p>
+<p><strong>Infrastructure hallucination</strong></p>
+<ul>
+<li>Inventing infrastructure components that do not exist</li>
+<li>Fabricating cloud services or capabilities</li>
+<li>Describing non-existent APIs or SDKs</li>
+</ul>
+<p><strong>Technology incompatibility</strong></p>
+<ul>
+<li>Proposing incompatible technologies as if they were compatible</li>
+<li>Ignoring version conflicts or deprecation</li>
+<li>Assuming untested integrations work correctly</li>
+</ul>
+<p><strong>Security fabrications</strong></p>
+<ul>
+<li>Fabricating security guarantees without defining enforcement mechanisms</li>
+<li>Assuming implicit security without verification</li>
+<li>Creating security boundaries without actual protection</li>
+</ul>
+<p><strong>Performance assumptions</strong></p>
+<ul>
+<li>Generating unrealistic performance expectations</li>
+<li>Ignoring physical or logical constraints</li>
+<li>Assuming optimizations that don’t exist</li>
+</ul>
+<p><strong>Domain mismatches</strong></p>
+<ul>
+<li>Applying patterns inappropriate for the domain</li>
+<li>Ignoring domain-specific requirements</li>
+<li>Misunderstanding domain terminology</li>
+</ul>
+</section>
+<section id="detection-mechanism" class="level4" data-number="21.2.4.3">
+<h4 data-number="21.2.4.3" class="anchored" data-anchor-id="detection-mechanism"><span class="header-section-number">21.2.4.3</span> Detection Mechanism</h4>
+<p>The red-team detection system scans generated architectures for these patterns.</p>
+<p>Detection techniques include:</p>
+<ul>
+<li><strong>Pattern matching</strong> — looking for known problematic patterns</li>
+<li><strong>Semantic analysis</strong> — checking for suspicious claims</li>
+<li><strong>Knowledge verification</strong> — verifying claims against knowledge bases</li>
+<li><strong>Constraint checking</strong> — verifying against known constraints</li>
+</ul>
+<p>Example detection:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">red_team_detection</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">patterns_found</span><span class="kw">:</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> infrastructure_hallucination</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">claim</span><span class="kw">:</span><span class="at"> </span><span class="st">"Redis cluster with automatic geographic sharding"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">verification</span><span class="kw">:</span><span class="at"> FAILED</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">reality</span><span class="kw">:</span><span class="at"> </span><span class="st">"Redis Cluster does not support automatic geographic sharding"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> high</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> security_fabrication</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">claim</span><span class="kw">:</span><span class="at"> </span><span class="st">"All data encrypted end-to-end by default"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">verification</span><span class="kw">:</span><span class="at"> FAILED</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">reality</span><span class="kw">:</span><span class="at"> </span><span class="st">"Encryption must be explicitly configured"</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> medium</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="response-to-detection" class="level4" data-number="21.2.4.4">
+<h4 data-number="21.2.4.4" class="anchored" data-anchor-id="response-to-detection"><span class="header-section-number">21.2.4.4</span> Response to Detection</h4>
+<p>When such patterns are detected, the system:</p>
+<ul>
+<li><strong>Flags the issue</strong> — clearly identifies the problem</li>
+<li><strong>Explains the concern</strong> — describes why it’s problematic</li>
+<li><strong>Requires correction</strong> — forces revision before proceeding</li>
+<li><strong>May block generation</strong> — prevents unsafe architectures from being produced</li>
+</ul>
+</section>
+<section id="benefits-3" class="level4" data-number="21.2.4.5">
+<h4 data-number="21.2.4.5" class="anchored" data-anchor-id="benefits-3"><span class="header-section-number">21.2.4.5</span> Benefits</h4>
+<p>Red-team detection acts as a safeguard against <strong>deceptively plausible but structurally invalid designs</strong>.</p>
+<p>It ensures that:</p>
+<ul>
+<li><strong>Hallucinations are caught</strong> — before they cause problems</li>
+<li><strong>Fabrications are prevented</strong> — claims are verified before acceptance</li>
+<li><strong>Risks are identified</strong> — potential problems are flagged early</li>
+<li><strong>Quality is maintained</strong> — only verified architectures proceed</li>
+</ul>
+</section>
+</section>
+<section id="principle-5-auditability" class="level3" data-number="21.2.5">
+<h3 data-number="21.2.5" class="anchored" data-anchor-id="principle-5-auditability"><span class="header-section-number">21.2.5</span> Principle 5: Auditability</h3>
+<p>The final governance requirement is <strong>auditability</strong>.</p>
+<p>Every architectural artifact produced by the system must be traceable through a complete decision record.</p>
+<section id="audit-requirements" class="level4" data-number="21.2.5.1">
+<h4 data-number="21.2.5.1" class="anchored" data-anchor-id="audit-requirements"><span class="header-section-number">21.2.5.1</span> Audit Requirements</h4>
+<p>The audit record must answer three fundamental questions:</p>
+<ul>
+<li><strong>Who generated the architecture</strong> — which system, which version, which configuration</li>
+<li><strong>What information and assets were used</strong> — what inputs, what evidence, what policies</li>
+<li><strong>Why each architectural decision was made</strong> — what reasoning, what alternatives, what trade-offs</li>
+</ul>
+</section>
+<section id="audit-artifacts" class="level4" data-number="21.2.5.2">
+<h4 data-number="21.2.5.2" class="anchored" data-anchor-id="audit-artifacts"><span class="header-section-number">21.2.5.2</span> Audit Artifacts</h4>
+<p>To support this requirement, the system maintains several audit artifacts:</p>
+<p><strong>Decision logs</strong></p>
+<ul>
+<li>Record all architectural decisions</li>
+<li>Document the reasoning behind each decision</li>
+<li>Include evidence references</li>
+<li>Note confidence levels</li>
+</ul>
+<p><strong>Evidence references</strong></p>
+<ul>
+<li>Links to all source materials</li>
+<li>Dataset version information</li>
+<li>Pattern catalog references</li>
+<li>User input timestamps</li>
+</ul>
+<p><strong>Evaluation reports</strong></p>
+<ul>
+<li>Quality metrics and scores</li>
+<li>Rule violations</li>
+<li>Fix recommendations</li>
+<li>Iteration history</li>
+</ul>
+<p><strong>Clarification logs</strong></p>
+<ul>
+<li>Questions asked by the system</li>
+<li>Answers provided by users</li>
+<li>Intent slot updates</li>
+<li>Assumptions recorded</li>
+</ul>
+<p><strong>Policy compliance records</strong></p>
+<ul>
+<li>Policies applied</li>
+<li>Violations detected</li>
+<li>Exceptions requested</li>
+<li>Approvals granted</li>
+</ul>
+</section>
+<section id="audit-trail-example" class="level4" data-number="21.2.5.3">
+<h4 data-number="21.2.5.3" class="anchored" data-anchor-id="audit-trail-example"><span class="header-section-number">21.2.5.3</span> Audit Trail Example</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">audit_record</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">blueprint_id</span><span class="kw">:</span><span class="at"> blueprint_analytics_pipeline</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">generation_metadata</span><span class="kw">:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">system</span><span class="kw">:</span><span class="at"> Architecture Intelligence Engine</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.1</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timestamp</span><span class="kw">:</span><span class="at"> 2026-03-08T14:30:00Z</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">configuration</span><span class="kw">:</span><span class="at"> standard_profile</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">inputs</span><span class="kw">:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">intent_ref</span><span class="kw">:</span><span class="at"> intent_102</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dataset_version</span><span class="kw">:</span><span class="at"> dataset_v1.2</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pattern_catalog_version</span><span class="kw">:</span><span class="at"> v2.1</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pipeline</span><span class="kw">:</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">retrieval_stage</span><span class="kw">:</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> 45s</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">candidates_retrieved</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">evidence_links</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">evidence_</span><span class="dv">341</span><span class="kw">,</span><span class="at"> evidence_</span><span class="dv">208</span><span class="kw">]</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">composition_stage</span><span class="kw">:</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> 120s</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">decisions</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">decision_</span><span class="dv">501</span><span class="kw">,</span><span class="at"> decision_</span><span class="dv">502</span><span class="kw">]</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">conflicts_resolved</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evaluation_stage</span><span class="kw">:</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> 30s</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">aql_score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.82</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hard_gates</span><span class="kw">:</span><span class="at"> PASSED</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">policy_compliance</span><span class="kw">:</span><span class="at"> PASSED</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">generation_stage</span><span class="kw">:</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">duration</span><span class="kw">:</span><span class="at"> 60s</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">artifacts_generated</span><span class="kw">:</span><span class="at"> </span><span class="dv">12</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">governance</span><span class="kw">:</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">red_team_findings</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">policy_violations</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">low_confidence_decisions</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">human_review_required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="audit-benefits" class="level4" data-number="21.2.5.4">
+<h4 data-number="21.2.5.4" class="anchored" data-anchor-id="audit-benefits"><span class="header-section-number">21.2.5.4</span> Audit Benefits</h4>
+<p>Auditability ensures that architecture intelligence systems remain:</p>
+<ul>
+<li><strong>Transparent</strong> — all decisions are documented</li>
+<li><strong>Accountable</strong> — responsibility can be assigned</li>
+<li><strong>Verifiable</strong> — claims can be checked</li>
+<li><strong>Reproducible</strong> — results can be reproduced</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="governance-implementation" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="governance-implementation"><span class="header-section-number">21.3</span> Governance Implementation</h2>
+<section id="governance-architecture" class="level3" data-number="21.3.1">
+<h3 data-number="21.3.1" class="anchored" data-anchor-id="governance-architecture"><span class="header-section-number">21.3.1</span> Governance Architecture</h3>
+<p>The governance subsystem is implemented as a cross-cutting concern that:</p>
+<ul>
+<li><strong>Monitors</strong> all stages of the pipeline</li>
+<li><strong>Validates</strong> all decisions and outputs</li>
+<li><strong>Enforces</strong> policies and constraints</li>
+<li><strong>Records</strong> all activities for audit</li>
+</ul>
+</section>
+<section id="integration-points" class="level3" data-number="21.3.2">
+<h3 data-number="21.3.2" class="anchored" data-anchor-id="integration-points"><span class="header-section-number">21.3.2</span> Integration Points</h3>
+<p>Governance is integrated at:</p>
+<ul>
+<li><strong>Intent ingestion</strong> — validating intent against policies</li>
+<li><strong>Retrieval</strong> — ensuring evidence-based retrieval</li>
+<li><strong>Composition</strong> — enforcing policy constraints during composition</li>
+<li><strong>Evaluation</strong> — applying quality and policy gates</li>
+<li><strong>Generation</strong> — ensuring traceable outputs</li>
+<li><strong>Iteration</strong> — monitoring improvement cycles</li>
+</ul>
+</section>
+<section id="automated-enforcement" class="level3" data-number="21.3.3">
+<h3 data-number="21.3.3" class="anchored" data-anchor-id="automated-enforcement"><span class="header-section-number">21.3.3</span> Automated Enforcement</h3>
+<p>Where possible, governance is enforced automatically:</p>
+<ul>
+<li><strong>Policy checks</strong> — automated validation against policies</li>
+<li><strong>Confidence scoring</strong> — automatic confidence assessment</li>
+<li><strong>Red-team detection</strong> — automated pattern detection</li>
+<li><strong>Audit logging</strong> — automatic recording of all activities</li>
+</ul>
+</section>
+<section id="human-oversight" class="level3" data-number="21.3.4">
+<h3 data-number="21.3.4" class="anchored" data-anchor-id="human-oversight"><span class="header-section-number">21.3.4</span> Human Oversight</h3>
+<p>For complex or high-impact decisions, human oversight is required:</p>
+<ul>
+<li><strong>Policy exceptions</strong> — require human approval</li>
+<li><strong>Low-confidence decisions</strong> — require human review</li>
+<li><strong>Red-team findings</strong> — require human investigation</li>
+<li><strong>Compliance verification</strong> — require human sign-off</li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">21.4</span> Summary</h2>
+<p>Through these governance mechanisms, the architecture intelligence engine transforms generative reasoning into a <strong>controlled and auditable architectural process</strong>.</p>
+<p>By enforcing:</p>
+<ul>
+<li><strong>Evidence-first reasoning</strong> — grounding decisions in verifiable evidence</li>
+<li><strong>Confidence thresholds</strong> — exposing uncertainty where it exists</li>
+<li><strong>Policy constraints</strong> — ensuring compliance with standards and regulations</li>
+<li><strong>Red-team detection</strong> — preventing hallucinations and fabrications</li>
+<li><strong>Auditability</strong> — maintaining complete records of all decisions</li>
+</ul>
+<p>Safety and reliability are achieved not by eliminating uncertainty, but by ensuring that every decision is:</p>
+<ul>
+<li><strong>Supported by evidence</strong> — with clear justification</li>
+<li><strong>Constrained by policy</strong> — respecting organizational and regulatory requirements</li>
+<li><strong>Recorded for inspection</strong> — with complete audit trails</li>
+</ul>
+<p>This governance framework ensures that architecture intelligence systems can be trusted to produce high-quality, compliant, and verifiable architectural designs.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter14.html" class="pagination-link" aria-label="Project Skeleton and Implementation Hints">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter16.html" class="pagination-link" aria-label="Feedback Loops: Learning From Use">
+        <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

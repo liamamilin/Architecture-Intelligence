@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Pattern Retrieval and Matching – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter8.html" rel="next">
+<link href="./chapter6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter7.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-role-of-patterns-in-architecture-intelligence" id="toc-the-role-of-patterns-in-architecture-intelligence" class="nav-link active" data-scroll-target="#the-role-of-patterns-in-architecture-intelligence"><span class="header-section-number">13.1</span> The Role of Patterns in Architecture Intelligence</a>
+  <ul class="collapse">
+  <li><a href="#patterns-as-reusable-knowledge" id="toc-patterns-as-reusable-knowledge" class="nav-link" data-scroll-target="#patterns-as-reusable-knowledge"><span class="header-section-number">13.1.1</span> Patterns as Reusable Knowledge</a></li>
+  <li><a href="#pattern-vs.-blueprint-retrieval" id="toc-pattern-vs.-blueprint-retrieval" class="nav-link" data-scroll-target="#pattern-vs.-blueprint-retrieval"><span class="header-section-number">13.1.2</span> Pattern vs.&nbsp;Blueprint Retrieval</a></li>
+  </ul></li>
+  <li><a href="#pattern-signature-matching" id="toc-pattern-signature-matching" class="nav-link" data-scroll-target="#pattern-signature-matching"><span class="header-section-number">13.2</span> Pattern Signature Matching</a>
+  <ul class="collapse">
+  <li><a href="#signature-components" id="toc-signature-components" class="nav-link" data-scroll-target="#signature-components"><span class="header-section-number">13.2.1</span> Signature Components</a></li>
+  <li><a href="#indicator-classification" id="toc-indicator-classification" class="nav-link" data-scroll-target="#indicator-classification"><span class="header-section-number">13.2.2</span> Indicator Classification</a></li>
+  <li><a href="#matching-algorithm" id="toc-matching-algorithm" class="nav-link" data-scroll-target="#matching-algorithm"><span class="header-section-number">13.2.3</span> Matching Algorithm</a></li>
+  </ul></li>
+  <li><a href="#variant-selection" id="toc-variant-selection" class="nav-link" data-scroll-target="#variant-selection"><span class="header-section-number">13.3</span> Variant Selection</a>
+  <ul class="collapse">
+  <li><a href="#slot-types" id="toc-slot-types" class="nav-link" data-scroll-target="#slot-types"><span class="header-section-number">13.3.1</span> Slot Types</a></li>
+  <li><a href="#variant-selection-process" id="toc-variant-selection-process" class="nav-link" data-scroll-target="#variant-selection-process"><span class="header-section-number">13.3.2</span> Variant Selection Process</a></li>
+  <li><a href="#variant-propagation" id="toc-variant-propagation" class="nav-link" data-scroll-target="#variant-propagation"><span class="header-section-number">13.3.3</span> Variant Propagation</a></li>
+  </ul></li>
+  <li><a href="#conflict-aware-retrieval" id="toc-conflict-aware-retrieval" class="nav-link" data-scroll-target="#conflict-aware-retrieval"><span class="header-section-number">13.4</span> Conflict-Aware Retrieval</a>
+  <ul class="collapse">
+  <li><a href="#sources-of-pattern-conflicts" id="toc-sources-of-pattern-conflicts" class="nav-link" data-scroll-target="#sources-of-pattern-conflicts"><span class="header-section-number">13.4.1</span> Sources of Pattern Conflicts</a></li>
+  <li><a href="#conflict-detection-mechanisms" id="toc-conflict-detection-mechanisms" class="nav-link" data-scroll-target="#conflict-detection-mechanisms"><span class="header-section-number">13.4.2</span> Conflict Detection Mechanisms</a></li>
+  <li><a href="#conflict-resolution-strategies" id="toc-conflict-resolution-strategies" class="nav-link" data-scroll-target="#conflict-resolution-strategies"><span class="header-section-number">13.4.3</span> Conflict Resolution Strategies</a></li>
+  </ul></li>
+  <li><a href="#pattern-presence-inference" id="toc-pattern-presence-inference" class="nav-link" data-scroll-target="#pattern-presence-inference"><span class="header-section-number">13.5</span> Pattern Presence Inference</a>
+  <ul class="collapse">
+  <li><a href="#the-implicit-pattern-problem" id="toc-the-implicit-pattern-problem" class="nav-link" data-scroll-target="#the-implicit-pattern-problem"><span class="header-section-number">13.5.1</span> The Implicit Pattern Problem</a></li>
+  <li><a href="#statistical-inference" id="toc-statistical-inference" class="nav-link" data-scroll-target="#statistical-inference"><span class="header-section-number">13.5.2</span> Statistical Inference</a></li>
+  <li><a href="#inference-examples" id="toc-inference-examples" class="nav-link" data-scroll-target="#inference-examples"><span class="header-section-number">13.5.3</span> Inference Examples</a></li>
+  <li><a href="#inference-confidence" id="toc-inference-confidence" class="nav-link" data-scroll-target="#inference-confidence"><span class="header-section-number">13.5.4</span> Inference Confidence</a></li>
+  </ul></li>
+  <li><a href="#retrieval-output" id="toc-retrieval-output" class="nav-link" data-scroll-target="#retrieval-output"><span class="header-section-number">13.6</span> Retrieval Output</a>
+  <ul class="collapse">
+  <li><a href="#artifact-1-pattern-set" id="toc-artifact-1-pattern-set" class="nav-link" data-scroll-target="#artifact-1-pattern-set"><span class="header-section-number">13.6.1</span> Artifact 1: Pattern Set</a></li>
+  <li><a href="#artifact-2-expected-slot-fillings" id="toc-artifact-2-expected-slot-fillings" class="nav-link" data-scroll-target="#artifact-2-expected-slot-fillings"><span class="header-section-number">13.6.2</span> Artifact 2: Expected Slot Fillings</a></li>
+  </ul></li>
+  <li><a href="#pattern-retrieval-governance" id="toc-pattern-retrieval-governance" class="nav-link" data-scroll-target="#pattern-retrieval-governance"><span class="header-section-number">13.7</span> Pattern Retrieval Governance</a>
+  <ul class="collapse">
+  <li><a href="#evidence-requirements" id="toc-evidence-requirements" class="nav-link" data-scroll-target="#evidence-requirements"><span class="header-section-number">13.7.1</span> Evidence Requirements</a></li>
+  <li><a href="#confidence-scoring" id="toc-confidence-scoring" class="nav-link" data-scroll-target="#confidence-scoring"><span class="header-section-number">13.7.2</span> Confidence Scoring</a></li>
+  <li><a href="#bias-mitigation" id="toc-bias-mitigation" class="nav-link" data-scroll-target="#bias-mitigation"><span class="header-section-number">13.7.3</span> Bias Mitigation</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">13.8</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter7.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architectural patterns represent reusable structural solutions that appear repeatedly across systems. Within the blueprint framework, patterns encode recurring configurations of components, interfaces, workflows, and constraints that solve common architectural problems.</p>
+<p>The purpose of pattern retrieval is to identify patterns that can serve as <strong>building blocks</strong> for the architecture being constructed.</p>
+<p>Unlike blueprint retrieval, which typically retrieves entire system structures or large fragments, pattern retrieval focuses on <strong>structural motifs</strong> that can be composed together during the design process.</p>
+<p>Because patterns may apply only partially to a system, pattern retrieval must operate with flexible matching mechanisms and compatibility checks.</p>
+<section id="the-role-of-patterns-in-architecture-intelligence" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="the-role-of-patterns-in-architecture-intelligence"><span class="header-section-number">13.1</span> The Role of Patterns in Architecture Intelligence</h2>
+<section id="patterns-as-reusable-knowledge" class="level3" data-number="13.1.1">
+<h3 data-number="13.1.1" class="anchored" data-anchor-id="patterns-as-reusable-knowledge"><span class="header-section-number">13.1.1</span> Patterns as Reusable Knowledge</h3>
+<p>Architectural patterns capture distilled wisdom from decades of software architecture practice. They represent proven solutions to recurring problems, encoding:</p>
+<ul>
+<li><strong>Structural templates</strong> — configurations of components and relationships</li>
+<li><strong>Design principles</strong> — underlying rationales and trade-offs</li>
+<li><strong>Implementation guidance</strong> — recommendations for concrete realization</li>
+<li><strong>Known variations</strong> — alternative approaches for different contexts</li>
+</ul>
+<p>Within the architecture intelligence framework, patterns serve as:</p>
+<ul>
+<li><strong>Retrieval targets</strong> — the system searches for patterns relevant to design intents</li>
+<li><strong>Composition units</strong> — patterns are merged to form complete architectures</li>
+<li><strong>Quality signals</strong> — patterns provide evidence of architectural soundness</li>
+<li><strong>Knowledge carriers</strong> — patterns encode domain-specific and cross-domain expertise</li>
+</ul>
+</section>
+<section id="pattern-vs.-blueprint-retrieval" class="level3" data-number="13.1.2">
+<h3 data-number="13.1.2" class="anchored" data-anchor-id="pattern-vs.-blueprint-retrieval"><span class="header-section-number">13.1.2</span> Pattern vs.&nbsp;Blueprint Retrieval</h3>
+<p>Pattern retrieval differs from blueprint retrieval in several key dimensions:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 38%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Pattern Retrieval</th>
+<th>Blueprint Retrieval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Granularity</td>
+<td>Structural motifs</td>
+<td>Complete systems</td>
+</tr>
+<tr class="even">
+<td>Scope</td>
+<td>Partial applicability</td>
+<td>Near-complete applicability</td>
+</tr>
+<tr class="odd">
+<td>Composition</td>
+<td>Multiple patterns combined</td>
+<td>Single blueprint adapted</td>
+</tr>
+<tr class="even">
+<td>Flexibility</td>
+<td>High (patterns are modular)</td>
+<td>Lower (blueprints are coherent)</td>
+</tr>
+<tr class="odd">
+<td>Evidence level</td>
+<td>Pattern-level indicators</td>
+<td>System-level similarity</td>
+</tr>
+</tbody>
+</table>
+<p>Pattern retrieval typically precedes blueprint retrieval in the architecture intelligence pipeline, providing reusable building blocks that can be assembled into more complete structures.</p>
+</section>
+</section>
+<section id="pattern-signature-matching" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="pattern-signature-matching"><span class="header-section-number">13.2</span> Pattern Signature Matching</h2>
+<p>Each architectural pattern is associated with a <strong>pattern signature</strong>.</p>
+<p>The signature describes the structural indicators that signal the presence or applicability of the pattern. These indicators form a “fingerprint” that allows the retrieval system to identify when a pattern is relevant to a design intent.</p>
+<section id="signature-components" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="signature-components"><span class="header-section-number">13.2.1</span> Signature Components</h3>
+<p>A pattern signature typically includes:</p>
+<p><strong>Component indicators</strong></p>
+<ul>
+<li>Required component types (e.g., message broker, event store, cache)</li>
+<li>Optional component types (e.g., load balancer, service registry)</li>
+<li>Component count patterns (e.g., single instance, multiple instances, dynamic scaling)</li>
+</ul>
+<p><strong>Interface indicators</strong></p>
+<ul>
+<li>Communication protocols (e.g., HTTP, gRPC, message queues)</li>
+<li>Interface patterns (e.g., request-response, publish-subscribe, bidirectional streaming)</li>
+<li>Data exchange formats (e.g., JSON, Protobuf, Avro)</li>
+</ul>
+<p><strong>Workflow indicators</strong></p>
+<ul>
+<li>Control flow patterns (e.g., sequential, parallel, fan-out/fan-in)</li>
+<li>Data flow patterns (e.g., pipeline, map-reduce, CQRS)</li>
+<li>Orchestration models (e.g., choreography, orchestration)</li>
+</ul>
+<p><strong>Constraint indicators</strong></p>
+<ul>
+<li>Consistency requirements (e.g., strong, eventual, relaxed)</li>
+<li>Latency expectations (e.g., real-time, near real-time, batch)</li>
+<li>Scalability characteristics (e.g., horizontal, vertical, burst)</li>
+</ul>
+<p><strong>Capability indicators</strong></p>
+<ul>
+<li>Functional capabilities provided by the pattern</li>
+<li>Non-functional characteristics guaranteed by the pattern</li>
+<li>Operational requirements for the pattern</li>
+</ul>
+</section>
+<section id="indicator-classification" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="indicator-classification"><span class="header-section-number">13.2.2</span> Indicator Classification</h3>
+<p>Pattern matching relies on two classes of indicators with different levels of diagnostic value.</p>
+<p><strong>Strong indicators</strong> represent structural elements that strongly imply the presence of a pattern.</p>
+<p>Examples include:</p>
+<ul>
+<li>The combination of a message broker, asynchronous consumers, and event-based workflows strongly indicates an event-driven architecture pattern</li>
+<li>The presence of multiple independent services with API gateways suggests a microservices pattern</li>
+<li>A centralized state manager with distributed workers suggests a leader-follower pattern</li>
+<li>A read-optimized data store and a write-optimized data store suggests CQRS</li>
+</ul>
+<p>Strong indicators are given high weight in matching algorithms because they are less likely to produce false positives.</p>
+<p><strong>Weak indicators</strong> represent signals that suggest the possible applicability of a pattern but are not definitive by themselves.</p>
+<p>Examples include:</p>
+<ul>
+<li>The presence of multiple services may suggest microservices but could also represent modular monoliths</li>
+<li>Asynchronous communication may suggest event-driven architecture but could also be used within other patterns</li>
+<li>Caching may appear in multiple pattern types</li>
+</ul>
+<p>Weak indicators contribute to matching scores but require confirmation from other indicators before triggering pattern selection.</p>
+</section>
+<section id="matching-algorithm" class="level3" data-number="13.2.3">
+<h3 data-number="13.2.3" class="anchored" data-anchor-id="matching-algorithm"><span class="header-section-number">13.2.3</span> Matching Algorithm</h3>
+<p>Pattern signature matching involves several steps:</p>
+<ol type="1">
+<li><strong>Signal extraction</strong> — extract structural signals from intent and candidate blueprints</li>
+<li><strong>Indicator alignment</strong> — compare extracted signals against pattern signatures</li>
+<li><strong>Score computation</strong> — compute match scores based on indicator alignment</li>
+<li><strong>Threshold filtering</strong> — filter patterns below minimum match thresholds</li>
+<li><strong>Conflict checking</strong> — check for conflicts with already-selected patterns</li>
+</ol>
+<p>The match score for a pattern is computed as:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>match_score <span class="op">=</span> Σ(strong_indicator_alignment <span class="op">*</span> strong_weight) <span class="op">+</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>              Σ(weak_indicator_alignment <span class="op">*</span> weak_weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Where:</p>
+<ul>
+<li><code>strong_indicator_alignment</code> measures how well strong indicators match (0-1)</li>
+<li><code>weak_indicator_alignment</code> measures how well weak indicators match (0-1)</li>
+<li><code>strong_weight</code> and <code>weak_weight</code> determine relative importance</li>
+</ul>
+<p>Only patterns with match scores exceeding a defined threshold are selected for consideration in the composition stage.</p>
+</section>
+</section>
+<section id="variant-selection" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="variant-selection"><span class="header-section-number">13.3</span> Variant Selection</h2>
+<p>Many patterns contain internal structural alternatives.</p>
+<p>These alternatives are represented as <strong>variant slots</strong> within the pattern definition. Variant slots describe positions in the pattern where different structural options may be used.</p>
+<section id="slot-types" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="slot-types"><span class="header-section-number">13.3.1</span> Slot Types</h3>
+<p>Two common forms of variant selection appear in pattern definitions.</p>
+<p><strong>OR slots</strong> allow several alternative components to fulfill the same role.</p>
+<p>Examples include:</p>
+<ul>
+<li>A caching layer may use an in-memory cache (Redis, Memcached), a distributed cache (Hazelcast, Apache Ignite), or an application-level cache abstraction</li>
+<li>Message brokers may use RabbitMQ, Apache Kafka, AWS SQS, or other messaging systems</li>
+<li>Data stores may use relational databases, document databases, or key-value stores</li>
+</ul>
+<p>OR slots provide flexibility while maintaining the overall pattern structure.</p>
+<p><strong>XOR slots</strong> require exactly one option to be selected among several mutually exclusive alternatives.</p>
+<p>Examples include:</p>
+<ul>
+<li>A system may adopt either synchronous request-response communication or asynchronous event messaging as its primary communication model</li>
+<li>Data consistency may be either strong (ACID) or eventual (BASE)</li>
+<li>Deployment may be either stateless or stateful</li>
+</ul>
+<p>XOR slots represent fundamental architectural choices that cannot be combined.</p>
+</section>
+<section id="variant-selection-process" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="variant-selection-process"><span class="header-section-number">13.3.2</span> Variant Selection Process</h3>
+<p>During pattern retrieval, the system evaluates the intent constraints and architectural context to determine which variant options are most appropriate.</p>
+<p>The variant selection process considers:</p>
+<p><strong>Constraint alignment</strong></p>
+<ul>
+<li>Which variants satisfy explicit constraints (e.g., latency, consistency, scale)?</li>
+<li>Which variants violate constraints and should be excluded?</li>
+</ul>
+<p><strong>Preference matching</strong></p>
+<ul>
+<li>Which variants align with user preferences (e.g., technology preferences, operational preferences)?</li>
+<li>Which variants are preferred based on organizational standards?</li>
+</ul>
+<p><strong>Feasibility assessment</strong></p>
+<ul>
+<li>Which variants are feasible given the infrastructure constraints?</li>
+<li>Which variants require specialized capabilities not available in the target environment?</li>
+</ul>
+<p><strong>Cost considerations</strong></p>
+<ul>
+<li>What are the operational costs associated with each variant?</li>
+<li>Do budget constraints eliminate certain options?</li>
+</ul>
+<p><strong>Maturity and support</strong></p>
+<ul>
+<li>What is the maturity level of each variant option?</li>
+<li>Is appropriate support available for the chosen variant?</li>
+</ul>
+</section>
+<section id="variant-propagation" class="level3" data-number="13.3.3">
+<h3 data-number="13.3.3" class="anchored" data-anchor-id="variant-propagation"><span class="header-section-number">13.3.3</span> Variant Propagation</h3>
+<p>The selected variants are then propagated forward to the composition stage.</p>
+<p>Variant propagation includes:</p>
+<ul>
+<li><strong>Slot filling</strong> — populating variant slots with selected options</li>
+<li><strong>Constraint documentation</strong> — recording the constraints that informed the selection</li>
+<li><strong>Alternative tracking</strong> — maintaining awareness of unselected alternatives for potential iteration</li>
+<li><strong>Confidence scoring</strong> — assigning confidence levels based on selection certainty</li>
+</ul>
+</section>
+</section>
+<section id="conflict-aware-retrieval" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="conflict-aware-retrieval"><span class="header-section-number">13.4</span> Conflict-Aware Retrieval</h2>
+<p>Patterns are rarely independent of one another.</p>
+<p>Certain combinations of patterns may introduce structural conflicts that make the resulting architecture infeasible or undesirable.</p>
+<section id="sources-of-pattern-conflicts" class="level3" data-number="13.4.1">
+<h3 data-number="13.4.1" class="anchored" data-anchor-id="sources-of-pattern-conflicts"><span class="header-section-number">13.4.1</span> Sources of Pattern Conflicts</h3>
+<p>Conflicts may arise from incompatible assumptions regarding:</p>
+<p><strong>Data ownership models</strong></p>
+<ul>
+<li>One pattern assumes centralized data ownership while another assumes distributed ownership</li>
+<li>Conflicting consistency models (strong vs.&nbsp;eventual consistency)</li>
+<li>Incompatible data partitioning strategies</li>
+</ul>
+<p><strong>Communication paradigms</strong></p>
+<ul>
+<li>One pattern uses synchronous communication while another requires asynchronous messaging</li>
+<li>Conflicting reliability guarantees (exactly-once vs.&nbsp;at-least-once delivery)</li>
+<li>Incompatible message ordering requirements</li>
+</ul>
+<p><strong>Workflow orchestration strategies</strong></p>
+<ul>
+<li>One pattern assumes centralized orchestration while another assumes decentralized choreography</li>
+<li>Conflicting transaction boundaries</li>
+<li>Incompatible error handling strategies</li>
+</ul>
+<p><strong>Infrastructure dependencies</strong></p>
+<ul>
+<li>One pattern requires specific infrastructure not available in the target environment</li>
+<li>Conflicting resource requirements (e.g., memory, CPU, network)</li>
+<li>Incompatible deployment models</li>
+</ul>
+</section>
+<section id="conflict-detection-mechanisms" class="level3" data-number="13.4.2">
+<h3 data-number="13.4.2" class="anchored" data-anchor-id="conflict-detection-mechanisms"><span class="header-section-number">13.4.2</span> Conflict Detection Mechanisms</h3>
+<p>Conflict-aware retrieval uses several mechanisms to identify pattern conflicts:</p>
+<p><strong>Compatibility metadata</strong></p>
+<p>The pattern catalog stores compatibility information, including:</p>
+<ul>
+<li>Compatible and incompatible pattern combinations</li>
+<li>Conflict reasons and severity levels</li>
+<li>Resolution strategies for common conflicts</li>
+</ul>
+<p><strong>Conflict rules</strong></p>
+<p>Explicit rules encode known conflicts, such as:</p>
+<pre><code>IF pattern_A.assumptions.consistency == "strong" AND
+   pattern_B.assumptions.consistency == "eventual":
+   CONFLICT = "consistency_model_mismatch"
+   SEVERITY = "high"</code></pre>
+<p><strong>Semantic analysis</strong></p>
+<p>Advanced systems may perform semantic analysis to detect conflicts not explicitly encoded, such as:</p>
+<ul>
+<li>Analyzing component interface compatibility</li>
+<li>Checking for circular dependencies</li>
+<li>Validating workflow consistency</li>
+</ul>
+</section>
+<section id="conflict-resolution-strategies" class="level3" data-number="13.4.3">
+<h3 data-number="13.4.3" class="anchored" data-anchor-id="conflict-resolution-strategies"><span class="header-section-number">13.4.3</span> Conflict Resolution Strategies</h3>
+<p>When conflicts are detected, several resolution strategies are available:</p>
+<p><strong>Pattern substitution</strong></p>
+<ul>
+<li>Replace one of the conflicting patterns with an alternative</li>
+<li>Select patterns that are mutually compatible</li>
+</ul>
+<p><strong>Variant adjustment</strong></p>
+<ul>
+<li>Choose different variant options within patterns to resolve conflicts</li>
+<li>Use adapters to bridge incompatible variants</li>
+</ul>
+<p><strong>Constraint relaxation</strong></p>
+<ul>
+<li>Relax non-critical constraints to allow pattern coexistence</li>
+<li>Accept trade-offs in certain quality attributes</li>
+</ul>
+<p><strong>Architectural integration</strong></p>
+<ul>
+<li>Introduce intermediate components to mediate between conflicting patterns</li>
+<li>Design hybrid approaches that combine pattern benefits</li>
+</ul>
+<p><strong>Human review</strong></p>
+<ul>
+<li>Present conflicts to human architects for resolution</li>
+<li>Allow architects to make judgment calls on complex trade-offs</li>
+</ul>
+<p>Conflict-aware retrieval significantly reduces the complexity of later composition stages by eliminating problematic combinations early in the pipeline.</p>
+</section>
+</section>
+<section id="pattern-presence-inference" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="pattern-presence-inference"><span class="header-section-number">13.5</span> Pattern Presence Inference</h2>
+<p>In many cases, a pattern may be applicable even if the intent description does not explicitly mention the pattern’s structural indicators.</p>
+<section id="the-implicit-pattern-problem" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="the-implicit-pattern-problem"><span class="header-section-number">13.5.1</span> The Implicit Pattern Problem</h3>
+<p>Designers often describe systems in terms of capabilities and requirements rather than structural patterns. For example:</p>
+<ul>
+<li>“Process real-time data streams” may not explicitly mention event streaming patterns</li>
+<li>“Scale to handle millions of users” may not mention load balancing or caching patterns</li>
+<li>“Ensure high availability” may not mention redundancy or failover patterns</li>
+</ul>
+<p>If the system only retrieves patterns explicitly mentioned in the intent, it may miss relevant patterns that would significantly improve the architecture.</p>
+</section>
+<section id="statistical-inference" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="statistical-inference"><span class="header-section-number">13.5.2</span> Statistical Inference</h3>
+<p>To address this situation, the retrieval system can perform <strong>pattern presence inference</strong>.</p>
+<p>Pattern presence inference relies on statistical observations derived from the architecture dataset. By analyzing previously observed architectures, the system can estimate which patterns tend to appear together under certain conditions.</p>
+<p>The inference process involves:</p>
+<p><strong>Co-occurrence analysis</strong></p>
+<ul>
+<li>Identify which patterns frequently co-occur with other patterns</li>
+<li>Compute statistical measures of pattern association</li>
+<li>Identify patterns that are “canonical companions” for certain design characteristics</li>
+</ul>
+<p><strong>Conditional probability</strong></p>
+<ul>
+<li>Compute P(pattern | context) for various contexts</li>
+<li>Estimate the likelihood that a pattern is relevant given specific conditions</li>
+<li>Use these probabilities to guide pattern selection</li>
+</ul>
+<p><strong>Feature-based inference</strong></p>
+<ul>
+<li>Identify features that correlate with pattern presence</li>
+<li>Use machine learning models to predict pattern applicability</li>
+<li>Continuously refine models based on retrieval outcomes</li>
+</ul>
+</section>
+<section id="inference-examples" class="level3" data-number="13.5.3">
+<h3 data-number="13.5.3" class="anchored" data-anchor-id="inference-examples"><span class="header-section-number">13.5.3</span> Inference Examples</h3>
+<p>For example:</p>
+<ul>
+<li>If a large proportion of high-throughput data pipelines in the dataset include a particular buffering pattern, the system may infer that the pattern is likely relevant when similar conditions appear in the current design</li>
+<li>If systems requiring low latency frequently employ specific caching strategies, the system may infer these patterns when low latency is a constraint</li>
+<li>If distributed systems with high availability requirements typically use specific redundancy patterns, the system may infer these patterns when high availability is required</li>
+</ul>
+</section>
+<section id="inference-confidence" class="level3" data-number="13.5.4">
+<h3 data-number="13.5.4" class="anchored" data-anchor-id="inference-confidence"><span class="header-section-number">13.5.4</span> Inference Confidence</h3>
+<p>Statistical inference produces confidence scores indicating how strongly the evidence supports pattern applicability.</p>
+<p>Confidence scores are based on:</p>
+<ul>
+<li><strong>Statistical strength</strong> — how strong is the correlation between context and pattern?</li>
+<li><strong>Sample size</strong> — how many examples support the inference?</li>
+<li><strong>Context similarity</strong> — how similar is the current context to the training data?</li>
+<li><strong>Pattern specificity</strong> — is the pattern narrowly or broadly applicable?</li>
+</ul>
+<p>Low-confidence inferences may be treated as suggestions rather than requirements, while high-confidence inferences may be given weight comparable to explicit indicators.</p>
+<p>These statistical priors allow the system to introduce patterns that improve architectural completeness even when explicit indicators are weak.</p>
+</section>
+</section>
+<section id="retrieval-output" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="retrieval-output"><span class="header-section-number">13.6</span> Retrieval Output</h2>
+<p>The output of the pattern retrieval stage consists of two primary artifacts.</p>
+<section id="artifact-1-pattern-set" class="level3" data-number="13.6.1">
+<h3 data-number="13.6.1" class="anchored" data-anchor-id="artifact-1-pattern-set"><span class="header-section-number">13.6.1</span> Artifact 1: Pattern Set</h3>
+<p>The pattern set contains the collection of architectural patterns identified as relevant to the current intent.</p>
+<p>Each pattern entry includes:</p>
+<ul>
+<li><strong>Pattern identifier</strong> — unique ID of the pattern in the catalog</li>
+<li><strong>Pattern type</strong> — category of the pattern (e.g., structural, behavioral, creational)</li>
+<li><strong>Match score</strong> — quantitative measure of pattern relevance</li>
+<li><strong>Evidence</strong> — signals that triggered pattern selection</li>
+<li><strong>Confidence</strong> — confidence level in the pattern selection</li>
+<li><strong>Variant selections</strong> — chosen options for variant slots</li>
+<li><strong>Conflict status</strong> — whether conflicts were detected and resolved</li>
+</ul>
+<p>The pattern set provides the raw materials for the composition stage.</p>
+</section>
+<section id="artifact-2-expected-slot-fillings" class="level3" data-number="13.6.2">
+<h3 data-number="13.6.2" class="anchored" data-anchor-id="artifact-2-expected-slot-fillings"><span class="header-section-number">13.6.2</span> Artifact 2: Expected Slot Fillings</h3>
+<p>Expected slot fillings describe the structural roles that the retrieved patterns are expected to contribute to the blueprint kernel.</p>
+<p>For each pattern, the system identifies:</p>
+<ul>
+<li><strong>Component contributions</strong> — which components the pattern provides</li>
+<li><strong>Interface contributions</strong> — which interfaces the pattern defines</li>
+<li><strong>Workflow contributions</strong> — which workflow mechanisms the pattern introduces</li>
+<li><strong>Data structure contributions</strong> — which data models the pattern requires or produces</li>
+<li><strong>Constraint contributions</strong> — which constraints the pattern introduces</li>
+</ul>
+<p>Expected slot fillings guide the composition stage by:</p>
+<ul>
+<li><strong>Mapping patterns to blueprint slots</strong> — identifying which patterns contribute to which kernel slots</li>
+<li><strong>Identifying gaps</strong> — highlighting which kernel slots remain uncovered</li>
+<li><strong>Detecting overlaps</strong> — identifying where multiple patterns contribute to the same slot</li>
+<li><strong>Planning integration</strong> — anticipating how patterns will be merged</li>
+</ul>
+<p>By providing these expected contributions, the pattern retrieval stage prepares the inputs required for the subsequent <strong>composition stage</strong>, where the patterns and blueprint fragments will be merged into candidate system architectures.</p>
+</section>
+</section>
+<section id="pattern-retrieval-governance" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="pattern-retrieval-governance"><span class="header-section-number">13.7</span> Pattern Retrieval Governance</h2>
+<p>Pattern retrieval must operate within governance constraints to ensure reliability and safety.</p>
+<section id="evidence-requirements" class="level3" data-number="13.7.1">
+<h3 data-number="13.7.1" class="anchored" data-anchor-id="evidence-requirements"><span class="header-section-number">13.7.1</span> Evidence Requirements</h3>
+<p>Every pattern selection must be supported by evidence. The system must record:</p>
+<ul>
+<li><strong>Which indicators</strong> triggered pattern selection (strong vs.&nbsp;weak)</li>
+<li><strong>How signals were weighted</strong> in the matching algorithm</li>
+<li><strong>What statistical priors</strong> contributed to inference (if applicable)</li>
+<li><strong>What confidence level</strong> is associated with the selection</li>
+<li><strong>What conflicts</strong> were detected and how they were resolved</li>
+</ul>
+</section>
+<section id="confidence-scoring" class="level3" data-number="13.7.2">
+<h3 data-number="13.7.2" class="anchored" data-anchor-id="confidence-scoring"><span class="header-section-number">13.7.2</span> Confidence Scoring</h3>
+<p>Each selected pattern is assigned a confidence score based on:</p>
+<ul>
+<li><strong>Indicator alignment strength</strong> — how well the pattern matches intent signals</li>
+<li><strong>Evidence diversity</strong> — how many independent signals support the selection</li>
+<li><strong>Statistical support</strong> — strength of co-occurrence evidence (if inference was used)</li>
+<li><strong>Conflict resolution</strong> — whether conflicts were successfully resolved</li>
+<li><strong>Domain applicability</strong> — how well the pattern fits the specific domain</li>
+</ul>
+<p>Low-confidence pattern selections are flagged for:</p>
+<ul>
+<li><strong>Additional validation</strong> during composition</li>
+<li><strong>Human review</strong> before final integration</li>
+<li><strong>Alternative consideration</strong> in iterative refinement</li>
+</ul>
+</section>
+<section id="bias-mitigation" class="level3" data-number="13.7.3">
+<h3 data-number="13.7.3" class="anchored" data-anchor-id="bias-mitigation"><span class="header-section-number">13.7.3</span> Bias Mitigation</h3>
+<p>Pattern retrieval must avoid introducing bias that could:</p>
+<ul>
+<li><strong>Limit architectural diversity</strong> — always favoring the same patterns</li>
+<li><strong>Perpetuate outdated practices</strong> — preferring older, established patterns over newer alternatives</li>
+<li><strong>Ignore context</strong> — applying patterns without considering domain-specific requirements</li>
+</ul>
+<p>Bias mitigation strategies include:</p>
+<ul>
+<li><strong>Diversity preservation</strong> — ensuring the pattern set contains diverse approaches</li>
+<li><strong>Temporal diversity</strong> — including both established and emerging patterns</li>
+<li><strong>Contextual weighting</strong> — adjusting pattern rankings based on domain and constraints</li>
+<li><strong>Explicit bias detection</strong> — monitoring for systematic biases in retrieval patterns</li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">13.8</span> Summary</h2>
+<p>Pattern retrieval and matching provides the architectural intelligence system with reusable building blocks for architecture construction.</p>
+<p>By employing:</p>
+<ul>
+<li><strong>Signature-based matching</strong> — identifying patterns through structural indicators</li>
+<li><strong>Flexible variant selection</strong> — adapting patterns to specific contexts</li>
+<li><strong>Conflict-aware retrieval</strong> — preventing incompatible pattern combinations</li>
+<li><strong>Statistical inference</strong> — identifying relevant patterns even when not explicitly requested</li>
+<li><strong>Governance mechanisms</strong> — ensuring evidence-based, confident selections</li>
+</ul>
+<p>The pattern retrieval stage transforms design intents into collections of proven architectural solutions that can be systematically assembled into complete, coherent architectures.</p>
+<p>This pattern-based approach ensures that architecture generation remains grounded in verified architectural knowledge rather than relying on speculative generation, significantly reducing the risk of architectural hallucination and improving the reliability of the resulting designs.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter6.html" class="pagination-link" aria-label="Multi-Stage Retrieval Architecture">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter8.html" class="pagination-link" aria-label="Blueprint Retrieval and Adaptation">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

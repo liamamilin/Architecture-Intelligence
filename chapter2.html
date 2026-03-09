@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; The End-to-End Pipeline – Architecture Intelligence</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter3.html" rel="next">
+<link href="./chapter1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter2.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture Intelligence</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Intelligence</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Intelligence Comes Last</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./IntelligenceasaProduct.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Intelligence as a Product</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">System Architecture</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Intent Ontology and Slot Filling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Questioning and Clarification as a System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multi-Stage Retrieval Architecture</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Pattern Retrieval and Matching</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Governance and Safety</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Blueprint Retrieval and Adaptation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Composer Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">View and Spec View Synthesis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automated Evaluation (AQL Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Iterative Improvement Loop</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Blueprint Pack Generation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Implementation and Application</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Project Skeleton and Implementation Hints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Governance, Safety, and Anti-Hallucination</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Feedback Loops: Learning From Use</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Architecture Intelligence Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Conclusion</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./FinalChapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Final Chapter — Architecture Becomes Computable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Unifying Principle Across the Blueprint Architecture Series</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Appendix A — Intent Schema v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixB.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix B — Retrieval Pipeline Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix C — Composer Interface Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Gate Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix E — Blueprint Pack Generator Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix F — Audit &amp; Evidence Bundle Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./AppendixG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix G — End-to-End Example Runs</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#pipeline-architecture" id="toc-pipeline-architecture" class="nav-link active" data-scroll-target="#pipeline-architecture"><span class="header-section-number">8.1</span> Pipeline Architecture</a>
+  <ul class="collapse">
+  <li><a href="#contract-based-design" id="toc-contract-based-design" class="nav-link" data-scroll-target="#contract-based-design"><span class="header-section-number">8.1.1</span> Contract-Based Design</a></li>
+  <li><a href="#pipeline-state" id="toc-pipeline-state" class="nav-link" data-scroll-target="#pipeline-state"><span class="header-section-number">8.1.2</span> Pipeline State</a></li>
+  </ul></li>
+  <li><a href="#stage-1-intent-ingestion" id="toc-stage-1-intent-ingestion" class="nav-link" data-scroll-target="#stage-1-intent-ingestion"><span class="header-section-number">8.2</span> Stage 1: Intent Ingestion</a>
+  <ul class="collapse">
+  <li><a href="#the-challenge-of-natural-language" id="toc-the-challenge-of-natural-language" class="nav-link" data-scroll-target="#the-challenge-of-natural-language"><span class="header-section-number">8.2.1</span> The Challenge of Natural Language</a></li>
+  <li><a href="#structured-intent-representation" id="toc-structured-intent-representation" class="nav-link" data-scroll-target="#structured-intent-representation"><span class="header-section-number">8.2.2</span> Structured Intent Representation</a></li>
+  <li><a href="#intent-processing-mechanisms" id="toc-intent-processing-mechanisms" class="nav-link" data-scroll-target="#intent-processing-mechanisms"><span class="header-section-number">8.2.3</span> Intent Processing Mechanisms</a></li>
+  </ul></li>
+  <li><a href="#stage-2-candidate-retrieval" id="toc-stage-2-candidate-retrieval" class="nav-link" data-scroll-target="#stage-2-candidate-retrieval"><span class="header-section-number">8.3</span> Stage 2: Candidate Retrieval</a>
+  <ul class="collapse">
+  <li><a href="#retrieval-objectives" id="toc-retrieval-objectives" class="nav-link" data-scroll-target="#retrieval-objectives"><span class="header-section-number">8.3.1</span> Retrieval Objectives</a></li>
+  <li><a href="#retrieval-stages" id="toc-retrieval-stages" class="nav-link" data-scroll-target="#retrieval-stages"><span class="header-section-number">8.3.2</span> Retrieval Stages</a></li>
+  <li><a href="#retrieval-outputs" id="toc-retrieval-outputs" class="nav-link" data-scroll-target="#retrieval-outputs"><span class="header-section-number">8.3.3</span> Retrieval Outputs</a></li>
+  </ul></li>
+  <li><a href="#stage-3-composition" id="toc-stage-3-composition" class="nav-link" data-scroll-target="#stage-3-composition"><span class="header-section-number">8.4</span> Stage 3: Composition</a>
+  <ul class="collapse">
+  <li><a href="#composition-challenges" id="toc-composition-challenges" class="nav-link" data-scroll-target="#composition-challenges"><span class="header-section-number">8.4.1</span> Composition Challenges</a></li>
+  <li><a href="#composition-operations" id="toc-composition-operations" class="nav-link" data-scroll-target="#composition-operations"><span class="header-section-number">8.4.2</span> Composition Operations</a></li>
+  <li><a href="#composition-outputs" id="toc-composition-outputs" class="nav-link" data-scroll-target="#composition-outputs"><span class="header-section-number">8.4.3</span> Composition Outputs</a></li>
+  </ul></li>
+  <li><a href="#stage-4-evaluation" id="toc-stage-4-evaluation" class="nav-link" data-scroll-target="#stage-4-evaluation"><span class="header-section-number">8.5</span> Stage 4: Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#evaluation-objectives" id="toc-evaluation-objectives" class="nav-link" data-scroll-target="#evaluation-objectives"><span class="header-section-number">8.5.1</span> Evaluation Objectives</a></li>
+  <li><a href="#evaluation-mechanisms" id="toc-evaluation-mechanisms" class="nav-link" data-scroll-target="#evaluation-mechanisms"><span class="header-section-number">8.5.2</span> Evaluation Mechanisms</a></li>
+  <li><a href="#evaluation-outputs" id="toc-evaluation-outputs" class="nav-link" data-scroll-target="#evaluation-outputs"><span class="header-section-number">8.5.3</span> Evaluation Outputs</a></li>
+  </ul></li>
+  <li><a href="#stage-5-generation" id="toc-stage-5-generation" class="nav-link" data-scroll-target="#stage-5-generation"><span class="header-section-number">8.6</span> Stage 5: Generation</a>
+  <ul class="collapse">
+  <li><a href="#generation-objectives" id="toc-generation-objectives" class="nav-link" data-scroll-target="#generation-objectives"><span class="header-section-number">8.6.1</span> Generation Objectives</a></li>
+  <li><a href="#generation-artifacts" id="toc-generation-artifacts" class="nav-link" data-scroll-target="#generation-artifacts"><span class="header-section-number">8.6.2</span> Generation Artifacts</a></li>
+  <li><a href="#generation-outputs" id="toc-generation-outputs" class="nav-link" data-scroll-target="#generation-outputs"><span class="header-section-number">8.6.3</span> Generation Outputs</a></li>
+  </ul></li>
+  <li><a href="#stage-6-iteration" id="toc-stage-6-iteration" class="nav-link" data-scroll-target="#stage-6-iteration"><span class="header-section-number">8.7</span> Stage 6: Iteration</a>
+  <ul class="collapse">
+  <li><a href="#iteration-triggers" id="toc-iteration-triggers" class="nav-link" data-scroll-target="#iteration-triggers"><span class="header-section-number">8.7.1</span> Iteration Triggers</a></li>
+  <li><a href="#iteration-strategies" id="toc-iteration-strategies" class="nav-link" data-scroll-target="#iteration-strategies"><span class="header-section-number">8.7.2</span> Iteration Strategies</a></li>
+  <li><a href="#iteration-termination" id="toc-iteration-termination" class="nav-link" data-scroll-target="#iteration-termination"><span class="header-section-number">8.7.3</span> Iteration Termination</a></li>
+  </ul></li>
+  <li><a href="#pipeline-orchestration" id="toc-pipeline-orchestration" class="nav-link" data-scroll-target="#pipeline-orchestration"><span class="header-section-number">8.8</span> Pipeline Orchestration</a>
+  <ul class="collapse">
+  <li><a href="#pipeline-contracts" id="toc-pipeline-contracts" class="nav-link" data-scroll-target="#pipeline-contracts"><span class="header-section-number">8.8.1</span> Pipeline Contracts</a></li>
+  <li><a href="#parallel-execution-opportunities" id="toc-parallel-execution-opportunities" class="nav-link" data-scroll-target="#parallel-execution-opportunities"><span class="header-section-number">8.8.2</span> Parallel Execution Opportunities</a></li>
+  </ul></li>
+  <li><a href="#pipeline-variants" id="toc-pipeline-variants" class="nav-link" data-scroll-target="#pipeline-variants"><span class="header-section-number">8.9</span> Pipeline Variants</a>
+  <ul class="collapse">
+  <li><a href="#exploration-mode" id="toc-exploration-mode" class="nav-link" data-scroll-target="#exploration-mode"><span class="header-section-number">8.9.1</span> Exploration Mode</a></li>
+  <li><a href="#production-mode" id="toc-production-mode" class="nav-link" data-scroll-target="#production-mode"><span class="header-section-number">8.9.2</span> Production Mode</a></li>
+  <li><a href="#learning-mode" id="toc-learning-mode" class="nav-link" data-scroll-target="#learning-mode"><span class="header-section-number">8.9.3</span> Learning Mode</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.10</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter2.html">System Architecture</a></li><li class="breadcrumb-item"><a href="./chapter2.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The End-to-End Pipeline</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture intelligence operates as a <strong>multi-stage transformation pipeline</strong>.</p>
+<p>Its purpose is to convert an initial design idea into a structured architectural artifact that can be evaluated, audited, and implemented.</p>
+<p>Unlike traditional architecture processes, which rely heavily on informal reasoning and ad-hoc decision-making, the architecture intelligence pipeline organizes design activities into explicit computational stages. Each stage consumes structured inputs, performs a well-defined transformation, and produces outputs that are validated before entering the next stage.</p>
+<p>The complete pipeline can be summarized as:</p>
+<pre><code>Intent → Retrieve → Compose → Evaluate → Generate → Iterate</code></pre>
+<p>Each stage corresponds to a specific subsystem within the architecture intelligence engine. This chapter provides a comprehensive overview of the pipeline, establishing the framework that will be elaborated in subsequent chapters.</p>
+<section id="pipeline-architecture" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="pipeline-architecture"><span class="header-section-number">8.1</span> Pipeline Architecture</h2>
+<p>The architecture intelligence pipeline is designed as a <strong>sequence of stages with explicit contracts between them</strong>.</p>
+<section id="contract-based-design" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="contract-based-design"><span class="header-section-number">8.1.1</span> Contract-Based Design</h3>
+<p>Each pipeline stage operates according to a <strong>contract</strong> that specifies:</p>
+<ul>
+<li><strong>Input schema</strong> — the structure and content of data received by the stage</li>
+<li><strong>Transformation rules</strong> — the operations performed on the input</li>
+<li><strong>Output schema</strong> — the structure and content of data produced by the stage</li>
+<li><strong>Validation requirements</strong> — conditions that must be satisfied for the output to be valid</li>
+<li><strong>Error handling</strong> — how failures and exceptions are managed</li>
+</ul>
+<p>This contract-based design ensures that:</p>
+<ul>
+<li><strong>Stages are modular</strong> — each stage can be developed, tested, and replaced independently</li>
+<li><strong>Interfaces are clear</strong> — the boundaries between stages are explicitly defined</li>
+<li><strong>Validation is systematic</strong> — each stage validates its inputs and outputs</li>
+<li><strong>Evolution is manageable</strong> — changes to one stage do not break others</li>
+</ul>
+</section>
+<section id="pipeline-state" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="pipeline-state"><span class="header-section-number">8.1.2</span> Pipeline State</h3>
+<p>The pipeline maintains <strong>state</strong> across iterations, tracking:</p>
+<ul>
+<li>The current intent specification</li>
+<li>Retrieved architectural assets and their evidence</li>
+<li>Candidate blueprints and their evaluation results</li>
+<li>Decision traces and conflict resolution history</li>
+<li>Iteration count and convergence criteria</li>
+</ul>
+<p>This state enables the system to:</p>
+<ul>
+<li><strong>Iterate systematically</strong> — return to earlier stages with improved understanding</li>
+<li><strong>Learn from failures</strong> — use evaluation results to guide refinement</li>
+<li><strong>Maintain traceability</strong> — record the complete reasoning process</li>
+<li><strong>Support human review</strong> — present the current state at review checkpoints</li>
+</ul>
+</section>
+</section>
+<section id="stage-1-intent-ingestion" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="stage-1-intent-ingestion"><span class="header-section-number">8.2</span> Stage 1: Intent Ingestion</h2>
+<p>The pipeline begins with <strong>intent ingestion</strong>.</p>
+<p>Intent represents the initial design request. It typically originates as an informal description of a problem, such as a short specification, a product idea, or a set of system requirements.</p>
+<section id="the-challenge-of-natural-language" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="the-challenge-of-natural-language"><span class="header-section-number">8.2.1</span> The Challenge of Natural Language</h3>
+<p>Because natural language descriptions are inherently ambiguous, the system must transform this description into a <strong>structured intent representation</strong>.</p>
+<p>Natural language poses several challenges:</p>
+<ul>
+<li><strong>Implicit assumptions</strong> — requirements may be implied rather than stated explicitly</li>
+<li><strong>Incomplete information</strong> — critical parameters may be omitted</li>
+<li><strong>Ambiguous terminology</strong> — the same term may have different meanings in different contexts</li>
+<li><strong>Contradictory requirements</strong> — specifications may contain conflicting constraints</li>
+<li><strong>Domain-specific knowledge</strong> — understanding may require specialized expertise</li>
+</ul>
+</section>
+<section id="structured-intent-representation" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="structured-intent-representation"><span class="header-section-number">8.2.2</span> Structured Intent Representation</h3>
+<p>The intent ingestion process produces an <strong>intent object</strong> conforming to the Intent Schema (defined in Appendix A).</p>
+<p>This representation typically contains fields describing:</p>
+<ul>
+<li><strong>Problem domain</strong> — the application context (e.g., data processing, web services, agent systems)</li>
+<li><strong>Expected capabilities</strong> — the primary functions the system must perform</li>
+<li><strong>Operational constraints</strong> — performance targets, scale requirements, latency limits</li>
+<li><strong>User types</strong> — actors who will interact with the system</li>
+<li><strong>Preferences</strong> — optional architectural tendencies or technology choices</li>
+<li><strong>Non-goals</strong> — capabilities or patterns that should explicitly be avoided</li>
+</ul>
+</section>
+<section id="intent-processing-mechanisms" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="intent-processing-mechanisms"><span class="header-section-number">8.2.3</span> Intent Processing Mechanisms</h3>
+<p>Intent ingestion involves several mechanisms:</p>
+<ol type="1">
+<li><strong>Slot filling</strong> — mapping natural language input to structured fields</li>
+<li><strong>Ambiguity detection</strong> — identifying missing or unclear information</li>
+<li><strong>Clarification questioning</strong> — generating questions to resolve ambiguities</li>
+<li><strong>Unknown slot handling</strong> — explicitly representing uncertain information</li>
+<li><strong>Assumption recording</strong> — documenting assumptions when clarification is not possible</li>
+</ol>
+<p>The output of this stage is an <strong>intent object</strong> that acts as the seed for blueprint construction.</p>
+</section>
+</section>
+<section id="stage-2-candidate-retrieval" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="stage-2-candidate-retrieval"><span class="header-section-number">8.3</span> Stage 2: Candidate Retrieval</h2>
+<p>Once the intent object has been defined, the system searches architectural knowledge repositories to identify relevant design assets.</p>
+<p>These repositories include blueprint datasets, pattern libraries, and architectural examples extracted from real systems.</p>
+<section id="retrieval-objectives" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="retrieval-objectives"><span class="header-section-number">8.3.1</span> Retrieval Objectives</h3>
+<p>The retrieval stage serves multiple objectives:</p>
+<ul>
+<li><strong>Grounding</strong> — ensure architectural decisions are based on verified knowledge</li>
+<li><strong>Reuse</strong> — leverage proven architectural structures rather than generating from scratch</li>
+<li><strong>Diversity</strong> — provide a range of candidate approaches to support exploration</li>
+<li><strong>Coverage</strong> — ensure retrieved elements collectively address all aspects of the design problem</li>
+</ul>
+</section>
+<section id="retrieval-stages" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="retrieval-stages"><span class="header-section-number">8.3.2</span> Retrieval Stages</h3>
+<p>Retrieval operates as a multi-stage process (detailed in Chapter 4):</p>
+<ol type="1">
+<li><strong>Metadata filtering</strong> — eliminate clearly irrelevant candidates based on metadata attributes</li>
+<li><strong>Graph matching</strong> — identify structurally similar architectures using graph-based analysis</li>
+<li><strong>Semantic ranking</strong> — evaluate conceptual alignment using embedding-based representations</li>
+<li><strong>Coverage check</strong> — ensure retrieved elements populate all required blueprint kernel slots</li>
+</ol>
+</section>
+<section id="retrieval-outputs" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="retrieval-outputs"><span class="header-section-number">8.3.3</span> Retrieval Outputs</h3>
+<p>The retrieval stage produces:</p>
+<ul>
+<li><strong>Candidate set</strong> — architectural elements (patterns, blueprints, fragments) selected for potential use</li>
+<li><strong>Coverage map</strong> — indication of which blueprint kernel slots are supported by retrieved candidates</li>
+<li><strong>Evidence pointers</strong> — links to the source of each retrieved element within architecture datasets</li>
+<li><strong>Ranking scores</strong> — quantitative measures of relevance and quality</li>
+</ul>
+</section>
+</section>
+<section id="stage-3-composition" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="stage-3-composition"><span class="header-section-number">8.4</span> Stage 3: Composition</h2>
+<p>The composition stage constructs candidate system structures from the retrieved elements.</p>
+<p>Rather than generating a design from scratch, the system assembles architectural components according to the composition rules defined in the System Composition specification (Volume 4).</p>
+<section id="composition-challenges" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="composition-challenges"><span class="header-section-number">8.4.1</span> Composition Challenges</h3>
+<p>Composition faces several challenges:</p>
+<ul>
+<li><strong>Structural integration</strong> — merging elements from different sources into a coherent whole</li>
+<li><strong>Conflict detection</strong> — identifying incompatible interfaces, contradictory constraints, and structural conflicts</li>
+<li><strong>Variant selection</strong> — choosing appropriate options within patterns that have multiple implementation alternatives</li>
+<li><strong>Traceability</strong> — recording how each element entered the composition</li>
+<li><strong>Quality preservation</strong> — maintaining architectural quality during merging operations</li>
+</ul>
+</section>
+<section id="composition-operations" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="composition-operations"><span class="header-section-number">8.4.2</span> Composition Operations</h3>
+<p>Composition typically involves several operations:</p>
+<ol type="1">
+<li><strong>Normalization</strong> — converting retrieved elements into a canonical representation</li>
+<li><strong>Slot-based merging</strong> — integrating elements according to blueprint kernel structure</li>
+<li><strong>Conflict detection</strong> — identifying incompatibilities between merged elements</li>
+<li><strong>Conflict resolution</strong> — applying strategies such as adaptation, adapter insertion, or policy overrides</li>
+<li><strong>Decision logging</strong> — recording composition operations and their rationale</li>
+</ol>
+</section>
+<section id="composition-outputs" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="composition-outputs"><span class="header-section-number">8.4.3</span> Composition Outputs</h3>
+<p>The composition stage produces:</p>
+<ul>
+<li><strong>Merged blueprint</strong> — a candidate system architecture assembled from retrieved elements</li>
+<li><strong>Conflict report</strong> — documentation of detected conflicts and how they were resolved</li>
+<li><strong>Decision log</strong> — record of composition operations and reasoning steps</li>
+</ul>
+</section>
+</section>
+<section id="stage-4-evaluation" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="stage-4-evaluation"><span class="header-section-number">8.5</span> Stage 4: Evaluation</h2>
+<p>Not all candidate architectures are acceptable.</p>
+<p>The evaluation stage assesses each candidate blueprint using the <strong>Architecture Quality Levels (AQL)</strong> framework defined in Volume 6.</p>
+<section id="evaluation-objectives" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="evaluation-objectives"><span class="header-section-number">8.5.1</span> Evaluation Objectives</h3>
+<p>Evaluation serves multiple objectives:</p>
+<ul>
+<li><strong>Quality assessment</strong> — measure the structural quality of candidate architectures</li>
+<li><strong>Feasibility checking</strong> — identify operational risks and implementation challenges</li>
+<li><strong>Standard enforcement</strong> — ensure compliance with organizational and regulatory requirements</li>
+<li><strong>Improvement guidance</strong> — provide specific recommendations for addressing weaknesses</li>
+</ul>
+</section>
+<section id="evaluation-mechanisms" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="evaluation-mechanisms"><span class="header-section-number">8.5.2</span> Evaluation Mechanisms</h3>
+<p>Evaluation mechanisms include:</p>
+<ol type="1">
+<li><strong>Schema validation</strong> — ensuring adherence to blueprint schema and semantic rules</li>
+<li><strong>Semantic consistency checks</strong> — verifying relationships between architectural entities</li>
+<li><strong>Architectural metric computation</strong> — calculating AQL scores for structural characteristics</li>
+<li><strong>Rule-based quality gates</strong> — enforcing critical constraints and quality thresholds</li>
+<li><strong>Hard gate enforcement</strong> — rejecting architectures that violate non-negotiable requirements</li>
+</ol>
+</section>
+<section id="evaluation-outputs" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="evaluation-outputs"><span class="header-section-number">8.5.3</span> Evaluation Outputs</h3>
+<p>The evaluation stage produces:</p>
+<ul>
+<li><strong>Evaluation report</strong> — containing AQL metrics, rule violations, and gate results</li>
+<li><strong>Quality score</strong> — overall assessment of architectural quality</li>
+<li><strong>Pass/fail decision</strong> — determination of whether the blueprint proceeds to generation</li>
+<li><strong>Recommendations</strong> — specific suggestions for improvement if the blueprint fails evaluation</li>
+</ul>
+</section>
+</section>
+<section id="stage-5-generation" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="stage-5-generation"><span class="header-section-number">8.6</span> Stage 5: Generation</h2>
+<p>Once a blueprint has passed evaluation, the system generates the final architectural artifacts.</p>
+<section id="generation-objectives" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="generation-objectives"><span class="header-section-number">8.6.1</span> Generation Objectives</h3>
+<p>Generation serves multiple objectives:</p>
+<ul>
+<li><strong>Artifact production</strong> — create structured, persistent representations of the architecture</li>
+<li><strong>Multi-perspective presentation</strong> — provide different views for different stakeholders</li>
+<li><strong>Implementation support</strong> — generate scaffolding to bridge design and implementation</li>
+<li><strong>Traceability preservation</strong> — maintain complete provenance information for all architectural decisions</li>
+</ul>
+</section>
+<section id="generation-artifacts" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="generation-artifacts"><span class="header-section-number">8.6.2</span> Generation Artifacts</h3>
+<p>Typical outputs include:</p>
+<ol type="1">
+<li><strong>Blueprint pack</strong> — a structured bundle containing the complete architectural description</li>
+<li><strong>Architectural views</strong> — multiple perspectives (architecture, operations, security, specification)</li>
+<li><strong>Interface definitions</strong> — formal contracts for communication between components</li>
+<li><strong>Data schemas</strong> — structured descriptions of system data models</li>
+<li><strong>Workflow specifications</strong> — operational logic and orchestration patterns</li>
+<li><strong>Evidence bundles</strong> — traceability information linking decisions to their sources</li>
+<li><strong>Implementation scaffolding</strong> — project structures, module skeletons, and interface stubs</li>
+</ol>
+</section>
+<section id="generation-outputs" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="generation-outputs"><span class="header-section-number">8.6.3</span> Generation Outputs</h3>
+<p>The generation stage produces:</p>
+<ul>
+<li><strong>Blueprint pack</strong> — the primary artifact containing all architectural information</li>
+<li><strong>Verification hooks</strong> — links to validation mechanisms such as test definitions and monitoring signals</li>
+<li><strong>Implementation artifacts</strong> — optional scaffolding to support development</li>
+</ul>
+</section>
+</section>
+<section id="stage-6-iteration" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="stage-6-iteration"><span class="header-section-number">8.7</span> Stage 6: Iteration</h2>
+<p>Architecture design rarely converges in a single pass.</p>
+<p>The pipeline therefore includes an iterative refinement stage in which architectural candidates are revised based on evaluation feedback or human review.</p>
+<section id="iteration-triggers" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="iteration-triggers"><span class="header-section-number">8.7.1</span> Iteration Triggers</h3>
+<p>Iteration may be triggered by:</p>
+<ul>
+<li><strong>Evaluation failure</strong> — architectures that do not pass quality gates must be revised</li>
+<li><strong>Human review feedback</strong> — reviewers may request specific modifications</li>
+<li><strong>Clarification responses</strong> — new information from users may require design adjustments</li>
+<li><strong>Conflict resolution</strong> — unresolved conflicts may return to earlier stages</li>
+</ul>
+</section>
+<section id="iteration-strategies" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="iteration-strategies"><span class="header-section-number">8.7.2</span> Iteration Strategies</h3>
+<p>Iteration may involve several strategies:</p>
+<ol type="1">
+<li><strong>Intent refinement</strong> — modifying the intent specification based on new information</li>
+<li><strong>Alternative retrieval</strong> — searching for different patterns or blueprint fragments</li>
+<li><strong>Composition adjustment</strong> — changing how elements are merged or resolving conflicts</li>
+<li><strong>Constraint modification</strong> — relaxing or adjusting constraints that cause failures</li>
+<li><strong>Human intervention</strong> — allowing architects to directly modify the blueprint</li>
+</ol>
+</section>
+<section id="iteration-termination" class="level3" data-number="8.7.3">
+<h3 data-number="8.7.3" class="anchored" data-anchor-id="iteration-termination"><span class="header-section-number">8.7.3</span> Iteration Termination</h3>
+<p>Iteration terminates when:</p>
+<ul>
+<li><strong>Quality thresholds are satisfied</strong> — the architecture passes all evaluation gates</li>
+<li><strong>Iteration limits are reached</strong> — a maximum number of refinement cycles is exceeded</li>
+<li><strong>Human approval is obtained</strong> — reviewers explicitly approve the current design</li>
+<li><strong>Diminishing returns</strong> — successive iterations produce only marginal improvements</li>
+</ul>
+</section>
+</section>
+<section id="pipeline-orchestration" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="pipeline-orchestration"><span class="header-section-number">8.8</span> Pipeline Orchestration</h2>
+<p>The overall pipeline is orchestrated by a <strong>pipeline controller</strong> that manages:</p>
+<ul>
+<li><strong>Stage execution order</strong> — ensuring stages execute in the correct sequence</li>
+<li><strong>State management</strong> — maintaining pipeline state across iterations</li>
+<li><strong>Error handling</strong> — managing failures and exceptions gracefully</li>
+<li><strong>Resource allocation</strong> — coordinating computational resources across stages</li>
+<li><strong>Human review coordination</strong> — presenting intermediate results for review at appropriate checkpoints</li>
+</ul>
+<section id="pipeline-contracts" class="level3" data-number="8.8.1">
+<h3 data-number="8.8.1" class="anchored" data-anchor-id="pipeline-contracts"><span class="header-section-number">8.8.1</span> Pipeline Contracts</h3>
+<p>The pipeline controller enforces <strong>explicit contracts</strong> between stages, ensuring that:</p>
+<ul>
+<li>Each stage receives inputs conforming to its expected schema</li>
+<li>Each stage produces outputs conforming to its specified schema</li>
+<li>Validation occurs at stage boundaries</li>
+<li>Errors are caught and handled appropriately</li>
+<li>Traceability information is maintained across the entire pipeline</li>
+</ul>
+</section>
+<section id="parallel-execution-opportunities" class="level3" data-number="8.8.2">
+<h3 data-number="8.8.2" class="anchored" data-anchor-id="parallel-execution-opportunities"><span class="header-section-number">8.8.2</span> Parallel Execution Opportunities</h3>
+<p>While the pipeline is conceptually sequential, certain operations can be executed in parallel:</p>
+<ul>
+<li><strong>Multiple retrieval searches</strong> can run concurrently</li>
+<li><strong>Independent composition operations</strong> can proceed in parallel</li>
+<li><strong>Multiple evaluation checks</strong> can be performed simultaneously</li>
+<li><strong>View generation</strong> can occur in parallel for different perspectives</li>
+</ul>
+<p>The pipeline controller identifies parallelization opportunities and orchestrates concurrent execution where appropriate.</p>
+</section>
+</section>
+<section id="pipeline-variants" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="pipeline-variants"><span class="header-section-number">8.9</span> Pipeline Variants</h2>
+<p>The basic pipeline can be adapted for different scenarios:</p>
+<section id="exploration-mode" class="level3" data-number="8.9.1">
+<h3 data-number="8.9.1" class="anchored" data-anchor-id="exploration-mode"><span class="header-section-number">8.9.1</span> Exploration Mode</h3>
+<p>In exploration mode, the system generates multiple candidate architectures to explore different design approaches. This mode emphasizes:</p>
+<ul>
+<li>Diverse retrieval results</li>
+<li>Multiple composition strategies</li>
+<li>Comparative evaluation</li>
+<li>Presentation of alternatives to architects</li>
+</ul>
+</section>
+<section id="production-mode" class="level3" data-number="8.9.2">
+<h3 data-number="8.9.2" class="anchored" data-anchor-id="production-mode"><span class="header-section-number">8.9.2</span> Production Mode</h3>
+<p>In production mode, the system focuses on producing a single, high-quality architecture efficiently. This mode emphasizes:</p>
+<ul>
+<li>Focused retrieval on the most relevant assets</li>
+<li>Optimized composition strategies</li>
+<li>Strict evaluation thresholds</li>
+<li>Rapid iteration to convergence</li>
+</ul>
+</section>
+<section id="learning-mode" class="level3" data-number="8.9.3">
+<h3 data-number="8.9.3" class="anchored" data-anchor-id="learning-mode"><span class="header-section-number">8.9.3</span> Learning Mode</h3>
+<p>In learning mode, the system emphasizes collecting feedback to improve future performance. This mode emphasizes:</p>
+<ul>
+<li>Extensive traceability logging</li>
+<li>User edit tracking</li>
+<li>Acceptance outcome recording</li>
+<li>Pattern usage analysis</li>
+</ul>
+</section>
+</section>
+<section id="summary" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.10</span> Summary</h2>
+<p>The architecture intelligence pipeline transforms architecture design from an informal creative process into a <strong>structured computational workflow</strong>.</p>
+<p>Each stage introduces explicit artifacts, decision traces, and evaluation criteria. This structure allows architecture generation to become:</p>
+<ul>
+<li><strong>Repeatable</strong> — the same inputs produce consistent outputs</li>
+<li><strong>Auditable</strong> — every decision can be traced to evidence and reasoning</li>
+<li><strong>Systematically improvable</strong> — feedback can be used to refine the process</li>
+<li><strong>Governable</strong> — policies and constraints can be enforced systematically</li>
+</ul>
+<p>The remaining chapters will elaborate on each stage of the pipeline in detail, providing the specific mechanisms, algorithms, and governance rules required to implement a robust architecture intelligence system.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter1.html" class="pagination-link" aria-label="What &quot;Architecture Intelligence&quot; Actually Means">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">What “Architecture Intelligence” Actually Means</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter3.html" class="pagination-link" aria-label="Contracts: What the Engine Must Guarantee">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Contracts: What the Engine Must Guarantee</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

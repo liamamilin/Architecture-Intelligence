@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>12&nbsp; Multi-Stage Retrieval Architecture – Architecture Intelligence</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,15 +72,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./chapter5.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -131,9 +133,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Intelligence</a> 
     </div>
@@ -474,7 +474,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#confidence-scoring" id="toc-confidence-scoring" class="nav-link" data-scroll-target="#confidence-scoring"><span class="header-section-number">12.8.2</span> Confidence Scoring</a></li>
   <li><a href="#bias-mitigation" id="toc-bias-mitigation" class="nav-link" data-scroll-target="#bias-mitigation"><span class="header-section-number">12.8.3</span> Bias Mitigation</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.9</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.9</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#must-remember" id="toc-must-remember" class="nav-link" data-scroll-target="#must-remember"><span class="header-section-number">12.9.1</span> Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -908,8 +911,52 @@ IF asset.infrastructure_dependencies ∉ intent.supported_infrastructure:
 </ul>
 <p>The retrieval stage transforms an abstract design intent into a concrete set of architectural building blocks grounded in existing knowledge.</p>
 <p>This retrieval output forms the foundation for the next stage of the architecture intelligence pipeline: <strong>composition of candidate architectures</strong>.</p>
+<section id="must-remember" class="level3" data-number="12.9.1">
+<h3 data-number="12.9.1" class="anchored" data-anchor-id="must-remember"><span class="header-section-number">12.9.1</span> Must Remember</h3>
+<p>Multi-stage retrieval is a <strong>progressive filtering pipeline</strong> with four stages, each trading off efficiency for precision:</p>
+<pre><code>Metadata Filter → Graph Match → Semantic Rank → Coverage Check</code></pre>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 33%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Metadata filter</strong></td>
+<td>Fast keyword / tag / type matching</td>
+<td>Eliminate obviously irrelevant candidates at low cost</td>
+</tr>
+<tr class="even">
+<td><strong>Graph match</strong></td>
+<td>Structural signature comparison</td>
+<td>Find candidates with compatible structural patterns</td>
+</tr>
+<tr class="odd">
+<td><strong>Semantic rank</strong></td>
+<td>Embedding-based similarity scoring</td>
+<td>Rank candidates by semantic relevance to the intent</td>
+</tr>
+<tr class="even">
+<td><strong>Coverage check</strong></td>
+<td>Slot-level gap analysis</td>
+<td>Ensure all architectural slots in the intent are addressed</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p>Efficiency first, precision later. Each stage passes a smaller, higher-quality candidate set to the next. Every retrieval decision must be traceable to evidence.</p>
+</blockquote>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

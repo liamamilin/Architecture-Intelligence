@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>8&nbsp; The End-to-End Pipeline – Architecture Intelligence</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,15 +37,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="./chapter1.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -96,9 +98,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Intelligence</a> 
     </div>
@@ -436,7 +436,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#production-mode" id="toc-production-mode" class="nav-link" data-scroll-target="#production-mode"><span class="header-section-number">8.9.2</span> Production Mode</a></li>
   <li><a href="#learning-mode" id="toc-learning-mode" class="nav-link" data-scroll-target="#learning-mode"><span class="header-section-number">8.9.3</span> Learning Mode</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.10</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.10</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#must-remember" id="toc-must-remember" class="nav-link" data-scroll-target="#must-remember"><span class="header-section-number">8.10.1</span> Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -807,8 +810,54 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Governable</strong> — policies and constraints can be enforced systematically</li>
 </ul>
 <p>The remaining chapters will elaborate on each stage of the pipeline in detail, providing the specific mechanisms, algorithms, and governance rules required to implement a robust architecture intelligence system.</p>
+<section id="must-remember" class="level3" data-number="8.10.1">
+<h3 data-number="8.10.1" class="anchored" data-anchor-id="must-remember"><span class="header-section-number">8.10.1</span> Must Remember</h3>
+<p>The Architecture Intelligence pipeline is a <strong>structured computational workflow</strong>. Memorize the six stages and their sequence:</p>
+<pre><code>Intent → Retrieve → Compose → Evaluate → Generate → Iterate</code></pre>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intent</strong></td>
+<td>Capture and structure the initial design request</td>
+</tr>
+<tr class="even">
+<td><strong>Retrieve</strong></td>
+<td>Find relevant architectural knowledge (patterns, blueprints)</td>
+</tr>
+<tr class="odd">
+<td><strong>Compose</strong></td>
+<td>Assemble candidate system structures from building blocks</td>
+</tr>
+<tr class="even">
+<td><strong>Evaluate</strong></td>
+<td>Assess structural quality, constraint satisfaction, and safety</td>
+</tr>
+<tr class="odd">
+<td><strong>Generate</strong></td>
+<td>Produce the final Blueprint Pack</td>
+</tr>
+<tr class="even">
+<td><strong>Iterate</strong></td>
+<td>Refine the architecture based on evaluation feedback</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p>The pipeline transforms architecture design from creative intuition into a <strong>repeatable, auditable, governable process</strong>.</p>
+</blockquote>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
